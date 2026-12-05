@@ -24,7 +24,8 @@ shows when the instance has no `domain` configured to serve its own from: the
 same picture Meshview carries, its mark and name with no words that might not
 fit the instance. `og-instance-node.png` is its picture for a link to a node,
 600×600 to show small beside the node's details: the mark of a node, with
-Meshview's in a corner.
+Meshview's in a corner. Under `core/`, the same two for Meshview Core, the
+pictures it carries, in its colours.
 
 To look at it before publishing:
 
