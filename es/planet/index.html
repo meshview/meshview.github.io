@@ -1,0 +1,259 @@
+<!doctype html>
+<!--
+  SPDX-License-Identifier: AGPL-3.0-or-later
+  Copyright (C) 2026 Óscar García Amor <ogarcia@connectical.com>
+
+  La página de Meshview Planet, el mapa que reúne los nodos de muchos Meshview,
+  en español: dice lo mismo que la inglesa, ../../planet/index.html, con las
+  capturas en español. Viste el azul de la interfaz, como ellas.
+-->
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meshview Planet — un mapa del mundo de instancias de Meshview</title>
+
+    <meta name="description" content="Meshview Planet reúne los nodos de las instancias de Meshview de su lista, de Meshtastic y de MeshCore, en un solo mapa del mundo, y muestra cómo le va a cada una día a día. Un único binario estático con un fichero SQLite, escrito en Rust." />
+    <link rel="canonical" href="https://meshview.github.io/es/planet/" />
+    <link rel="alternate" hreflang="en" href="https://meshview.github.io/planet/" />
+    <link rel="alternate" hreflang="es" href="https://meshview.github.io/es/planet/" />
+    <link rel="alternate" hreflang="x-default" href="https://meshview.github.io/planet/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Meshview Planet" />
+    <meta property="og:title" content="Meshview Planet — un mapa del mundo de instancias de Meshview" />
+    <meta property="og:description" content="Los nodos de muchas instancias de Meshview, de Meshtastic y de MeshCore, en un solo mapa del mundo. Un único binario estático, escrito en Rust." />
+    <meta property="og:url" content="https://meshview.github.io/es/planet/" />
+    <meta property="og:image" content="https://meshview.github.io/planet/og.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="La marca de Meshview Planet, cuatro nodos de una malla, junto a su nombre y una línea en inglés: un mapa del mundo de instancias de Meshview" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:locale:alternate" content="en_GB" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="../../favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#162032" media="(prefers-color-scheme: dark)" />
+
+    <link rel="preload" href="../../fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../../meshview.css" />
+  </head>
+
+  <body>
+    <header class="mesh-header">
+      <div class="mesh-header-inner">
+        <a class="mesh-brand" href="../../es/">
+          <svg class="mesh-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7.81 21.77L9.56 17.7M17.38 15.08L22.01 17.72M10.41 24.68L21.59 21.32M17.63 9.4L20.82 7.93"/><circle cx="6" cy="26" r="3"/><circle cx="12" cy="12" r="4.6" fill="currentColor"/><circle cx="26" cy="20" r="3"/><circle cx="25" cy="6" r="3"/></svg>
+          Meshview
+        </a>
+        <nav class="mesh-nav" aria-label="Secciones">
+          <a href="../../es/meshview/">Meshtastic</a>
+          <a href="../../es/core/">MeshCore</a>
+          <a class="wide" href="#features">Qué hace</a>
+          <a class="wide" href="#screens">Capturas</a>
+          <a class="wide" href="#running">Ejecutarlo</a>
+          <a class="wide" href="https://github.com/meshview/planet/tree/master/docs">Docs<span class="mesh-nav-external" aria-hidden="true">↗</span></a>
+          <a class="wide" href="https://github.com/meshview/planet">GitHub<span class="mesh-nav-external" aria-hidden="true">↗</span></a>
+        </nav>
+        <button type="button" class="mesh-lang" popovertarget="languages" aria-label="Idioma: Español"><span class="ti ti-language" aria-hidden="true"></span><span class="name">Español</span><span class="code" aria-hidden="true">ES</span><span class="ti ti-chevron-down" aria-hidden="true"></span></button>
+        <div id="languages" class="mesh-lang-menu" popover>
+          <a href="../../planet/" hreflang="en" lang="en">English</a>
+          <a href="../../es/planet/" hreflang="es" lang="es" aria-current="true">Español</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="mesh-content">
+      <section class="mesh-hero">
+        <h1>Muchas mallas, <span>un solo mapa</span>.</h1>
+        <p class="lead">
+          Meshview Planet reúne los nodos que oyen muchas instancias de Meshview, de Meshtastic y de MeshCore, en un solo mapa del mundo. Pregunta cada pocas horas a cada instancia de su lista, y guarda cuántos nodos tenía, día a día.
+        </p>
+        <p class="note">
+          Un único binario estático con toda la web dentro y un fichero SQLite, bajo la GNU AGPL, versión 3 o posterior. Para una comunidad, un país o quien quiera tener su propio mapa.
+        </p>
+        <div class="mesh-actions">
+          <a class="mesh-button is-primary" href="#running">Ejecutarlo</a>
+          <a class="mesh-button" href="https://github.com/meshview/planet/releases/latest"><span class="ti ti-download" aria-hidden="true"></span> Última versión</a>
+          <a class="mesh-button" href="https://github.com/meshview/planet"><span class="ti ti-brand-github" aria-hidden="true"></span> Código en GitHub</a>
+        </div>
+      </section>
+
+      <section id="features">
+        <div class="mesh-features">
+          <div class="mesh-feature">
+            <span class="mesh-feature-icon" aria-hidden="true"><span class="ti ti-map-2"></span></span>
+            <h3>Las dos redes en un mapa</h3>
+            <p>Los nodos de Meshview y de Meshview Core, agrupados y coloreados por canal o por tipo.</p>
+          </div>
+          <div class="mesh-feature">
+            <span class="mesh-feature-icon" aria-hidden="true"><span class="ti ti-route"></span></span>
+            <h3>Encuentra los tuyos</h3>
+            <p>Por cuándo se oyeron, por país, red, instancia o canal, con un enlace para compartir la vista.</p>
+          </div>
+          <div class="mesh-feature">
+            <span class="mesh-feature-icon" aria-hidden="true"><span class="ti ti-id"></span></span>
+            <h3>Del mapa a la malla</h3>
+            <p>Cada nodo dice qué instancia lo oye y lleva a su página en ella, donde se cuenta el resto.</p>
+          </div>
+          <div class="mesh-feature">
+            <span class="mesh-feature-icon" aria-hidden="true"><span class="ti ti-chart-line"></span></span>
+            <h3>Las instancias, día a día</h3>
+            <p>Dónde está cada una, su versión, cuántos nodos oye, si va a más y si responde.</p>
+          </div>
+          <div class="mesh-feature">
+            <span class="mesh-feature-icon" aria-hidden="true"><span class="ti ti-router"></span></span>
+            <h3>Una lista que se cuida sola</h3>
+            <p>Una instancia que deja de responder sale del mapa a los tres días y de la lista treinta días después. Si responde antes, vuelve por sí sola.</p>
+          </div>
+          <div class="mesh-feature">
+            <span class="mesh-feature-icon" aria-hidden="true"><span class="ti ti-antenna"></span></span>
+            <h3>Abierto a quien quiera entrar</h3>
+            <p>Cualquiera puede añadir una instancia desde la web, y solo se acepta si responde como un Meshview en ese momento. O ciérralo, y añádelas tú.</p>
+          </div>
+          <div class="mesh-feature">
+            <span class="mesh-feature-icon" aria-hidden="true"><span class="ti ti-broadcast"></span></span>
+            <h3>Te avisa</h3>
+            <p>De las instancias que se añaden, dejan de responder, vuelven o se borran, por un webhook, ntfy, Discord, Slack, Matrix o Telegram.</p>
+          </div>
+          <div class="mesh-feature">
+            <span class="mesh-feature-icon" aria-hidden="true"><span class="ti ti-palette"></span></span>
+            <h3>Al gusto de cada visitante</h3>
+            <p>En español o en inglés, en claro o en oscuro, en un móvil o en una pantalla grande.</p>
+          </div>
+          <div class="mesh-feature">
+            <span class="mesh-feature-icon" aria-hidden="true"><span class="ti ti-link"></span></span>
+            <h3>Una API</h3>
+            <p>Todos los nodos y todas las instancias, documentada por el propio servidor y abierta para leerla desde cualquier página web.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="screens">
+        <div class="data-heading">
+          <h2>Capturas</h2>
+          <p>Nodos reales, con las direcciones de las instancias inventadas.</p>
+        </div>
+
+        <figure class="card-section">
+          <div class="card-head"><span class="ti ti-map-2" aria-hidden="true"></span><h3 class="section-header">El mundo</h3></div>
+          <img
+            src="../../shots/planet-es-map.webp" width="1600" height="900"
+            alt="El mapa del mundo salpicado de grupos de nodos, con los totales y los filtros en un panel y los canales en una fila debajo."
+          />
+          <p>Los nodos de todas las instancias, de las dos redes, con los canales que mostrar u ocultar.</p>
+        </figure>
+
+        <figure class="card-section">
+          <div class="card-head"><span class="ti ti-map-2" aria-hidden="true"></span><h3 class="section-header">Más cerca</h3></div>
+          <img
+            src="../../shots/planet-es-near.webp" width="1600" height="900" loading="lazy"
+            alt="El mismo mapa sobre la península ibérica, con grupos de nodos por toda ella."
+          />
+          <p>Los grupos se abren según te acercas, hasta llegar a cada nodo.</p>
+        </figure>
+
+        <figure class="card-section">
+          <div class="card-head"><span class="ti ti-id" aria-hidden="true"></span><h3 class="section-header">Nodo</h3></div>
+          <img
+            src="../../shots/planet-es-node.webp" width="1600" height="900" loading="lazy"
+            alt="La ficha de un nodo sobre el mapa: su nombre, red, tipo, cuándo se vio por primera y por última vez, y la instancia que lo oye."
+          />
+          <p>Qué es, cuándo se oyó y qué instancia lo oye, con su página a un clic.</p>
+        </figure>
+
+        <figure class="card-section">
+          <div class="card-head"><span class="ti ti-chart-line" aria-hidden="true"></span><h3 class="section-header">Instancias</h3></div>
+          <img
+            src="../../shots/planet-es-instances.webp" width="1600" height="900" loading="lazy"
+            alt="La página de instancias: cuántas hay y cuántas responden, una gráfica de los nodos de cada una por día y el principio de la lista."
+          />
+          <p>Cuántas responden, y los nodos de cada una, día a día.</p>
+        </figure>
+
+        <figure class="card-section">
+          <div class="card-head"><span class="ti ti-router" aria-hidden="true"></span><h3 class="section-header">Añadir una instancia</h3></div>
+          <img
+            src="../../shots/planet-es-add.webp" width="1600" height="900" loading="lazy"
+            alt="El final de la lista de instancias y, debajo, el formulario para añadir una, con su dirección, país y región, junto a cómo se recogen los datos."
+          />
+          <p>Su dirección y dónde está, elegido de una lista. El formulario se puede cerrar en la configuración.</p>
+        </figure>
+
+        <figure class="card-section">
+          <div class="card-head"><span class="ti ti-palette" aria-hidden="true"></span><h3 class="section-header">En oscuro</h3></div>
+          <img
+            src="../../shots/planet-es-map-dark.webp" width="1600" height="900" loading="lazy"
+            alt="El mapa del mundo, en oscuro."
+          />
+          <p>El mismo mapa, en oscuro, según lo pida el navegador o lo elija el visitante.</p>
+        </figure>
+
+        <figure class="card-section">
+          <div class="card-head"><span class="ti ti-link" aria-hidden="true"></span><h3 class="section-header">Referencia de la API</h3></div>
+          <img
+            src="../../shots/planet-es-api.webp" width="1600" height="900" loading="lazy"
+            alt="La referencia de la API: cómo llegan los datos y sus convenciones, con los endpoints listados al lado."
+          />
+          <p>En <code>/api/docs</code> de cada Meshview Planet, generada a partir del código que responde.</p>
+        </figure>
+      </section>
+
+      <section id="running">
+        <div class="data-heading">
+          <h2>Ejecutarlo</h2>
+          <p>Un contenedor o un binario. No necesita configuración para empezar.</p>
+        </div>
+
+        <div class="mesh-columns is-pairs">
+          <div class="card-section">
+            <div class="card-head"><span class="ti ti-download" aria-hidden="true"></span><h3 class="section-header">Contenedor</h3></div>
+            <pre><code>podman run -d --name meshview-planet \
+  -p 8080:8080 \
+  -v meshview-planet-data:/data \
+  ghcr.io/meshview/planet:latest</code></pre>
+            <p>La base de datos vive en <code>/data</code>. <code>latest</code> es la última versión publicada, y cada versión tiene su propia etiqueta, para <code>amd64</code> y <code>arm64</code>.</p>
+            <p>¿Te va el riesgo? <code>master</code> se reconstruye con cada cambio: lo de mañana hoy mismo, con fallos garantizados, sin coste adicional y sin promesas sobre tu base de datos.</p>
+          </div>
+
+          <div class="card-section">
+            <div class="card-head"><span class="ti ti-router" aria-hidden="true"></span><h3 class="section-header">Binario</h3></div>
+            <pre><code>tar -xzf meshview-planet-*-amd64.tar.gz
+./meshview-planet run</code></pre>
+            <p>Para Linux, desde la <a href="https://github.com/meshview/planet/releases/latest">última versión</a>, para <code>amd64</code> y <code>arm64</code>. No necesita nada más instalado, y sirve la web en el puerto 8080.</p>
+          </div>
+
+          <div class="card-section">
+            <div class="card-head"><span class="ti ti-map-2" aria-hidden="true"></span><h3 class="section-header">Las primeras instancias</h3></div>
+            <pre><code>meshview-planet instance add \
+  https://meshview.example.org \
+  --region ES-GA</code></pre>
+            <p>El mapa empieza vacío. Añade instancias desde su página de instancias o con esta orden, con la ayuda de <code>meshview-planet areas</code>, que lista los países y sus regiones.</p>
+          </div>
+
+          <div class="card-section">
+            <div class="card-head"><span class="ti ti-broadcast" aria-hidden="true"></span><h3 class="section-header">Configuración</h3></div>
+            <pre><code>[submissions]
+enabled = false
+
+[notifications]
+ntfy_url = "https://ntfy.sh/my-topic"</code></pre>
+            <p>En TOML, y cualquier clave puede venir también del entorno, como <code>MESHVIEW_PLANET_SUBMISSIONS__ENABLED</code>. De serie, cualquiera puede añadir una instancia: esto lo cierra. Mira la <a href="https://github.com/meshview/planet/blob/master/docs/configuration.md">referencia de configuración</a> y la <a href="https://github.com/meshview/planet/blob/master/docs/deployment.md">guía de despliegue</a>.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="mesh-footer">
+      <div class="mesh-footer-inner">
+        <p>Hecho con <span class="heart" aria-label="amor">♥</span> en Galicia, España, <span class="together">Europa <img class="flag" src="../../flags/eu.svg" width="21" height="14" alt=""></span> <span class="together">por Óscar García Amor</span></p>
+        <a href="https://github.com/meshview/planet"><span class="ti ti-brand-github" aria-hidden="true"></span> Meshview Planet en GitHub</a>
+      </div>
+    </footer>
+  </body>
+</html>
