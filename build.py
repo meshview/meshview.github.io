@@ -19,7 +19,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 SITE = "https://meshview.github.io/"
 
-# code: its own name, its folder, og:locale and the language of its screenshots.
+# code: its own name, its folder, og:locale and the language of its screenshots of
+# Core and Planet, which are only in English and Spanish.
 # English comes first, without a folder: its addresses are everybody's way in,
 # and choose the visitor's language (templates/language.js).
 LANGUAGES = {
