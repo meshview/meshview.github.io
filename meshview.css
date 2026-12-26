@@ -4,8 +4,9 @@
  * Meshview's page, made of Meshview's own pieces: its white header bar with
  * the mark, its buttons, its cards with their 10px corners, the icons in a
  * soft square, and the colours of both its themes, which follow the browser's,
- * in both its accents. The English page wears the green, data-accent="green" on
- * <html>, and the Spanish one the blue, the default. The values are copied from
+ * in three of its accents, one for each project: data-accent on <html>, or on a
+ * card about another project, is green for Meshview and tile for Meshview Core;
+ * what they share wears the blue, the default. The values are copied from
  * the interface's stylesheet rather than linked, as that is built into the
  * server and this page is not served by it. */
 
@@ -55,7 +56,7 @@
 }
 
 /* Green, light. */
-:root[data-accent="green"] {
+[data-accent="green"] {
   --mesh-page: #eef2ee;
   --mesh-surface-2: #f6f9f6;
   --mesh-border: #d3ddd6;
@@ -66,6 +67,20 @@
   --mesh-primary: #0b7a52;
   --mesh-primary-dark: #075c3d;
   --mesh-soft: #e3f1ea;
+}
+
+/* Tile, light: Meshview Core's. */
+[data-accent="tile"] {
+  --mesh-page: #f8f3f1;
+  --mesh-surface-2: #faf7f6;
+  --mesh-border: #e9ded9;
+  --mesh-border-strong: #ddcdc6;
+  --mesh-text: #36251d;
+  --mesh-nav-text: #5c463d;
+  --mesh-muted: #735f56;
+  --mesh-primary: #a14a2c;
+  --mesh-primary-dark: #84300f;
+  --mesh-soft: #f7eae5;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -87,7 +102,7 @@
   }
 
   /* Green, dark. */
-  :root[data-accent="green"] {
+  [data-accent="green"] {
     --mesh-page: #0e1512;
     --mesh-surface: #151f1a;
     --mesh-surface-2: #1a2620;
@@ -100,6 +115,22 @@
     --mesh-primary-dark: #7fd8ab;
     --mesh-on-primary: #0e1512;
     --mesh-soft: #1c3329;
+  }
+
+  /* Tile, dark. */
+  [data-accent="tile"] {
+    --mesh-page: #20140e;
+    --mesh-surface: #2c1b14;
+    --mesh-surface-2: #332119;
+    --mesh-border: #4b352b;
+    --mesh-border-strong: #5f4133;
+    --mesh-text: #f2e7e1;
+    --mesh-nav-text: #d2beb6;
+    --mesh-muted: #b7a39a;
+    --mesh-primary: #f0a385;
+    --mesh-primary-dark: #fec2aa;
+    --mesh-on-primary: #20140e;
+    --mesh-soft: #4b281b;
   }
 }
 
@@ -152,6 +183,9 @@ p, figure, h1, h2, h3 { margin: 0; }
 .ti-brand-github { --icon: url(icons/brand-github.svg); }
 .ti-arrow-bar-to-down { --icon: url(icons/arrow-bar-to-down.svg); }
 .ti-palette { --icon: url(icons/palette.svg); }
+.ti-language { --icon: url(icons/language.svg); }
+.ti-antenna { --icon: url(icons/antenna.svg); }
+.ti-chevron-down { --icon: url(icons/chevron-right.svg); transform: rotate(90deg); }
 
 /* --- the header bar, as on every Meshview page --------------------------- */
 
@@ -205,25 +239,56 @@ p, figure, h1, h2, h3 { margin: 0; }
 }
 
 .mesh-nav a:hover { background: var(--mesh-surface-2); color: var(--mesh-text); text-decoration: none; }
+.mesh-nav a[aria-current] { background: var(--mesh-soft); color: var(--mesh-primary); font-weight: 600; }
 .mesh-nav-external { margin-left: 4px; font-size: 12px; color: var(--mesh-muted); }
 
-/* The other language, where the interface keeps its preferences button. */
+/* The languages, where the interface keeps its preferences button: a button and
+   the list it opens, a popover, which needs no script and closes by itself. */
 .mesh-lang {
   margin-left: auto;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  min-width: 36px;
+  gap: 6px;
   height: 36px;
-  padding: 0 10px;
+  padding: 0 10px 0 12px;
   border: 1px solid var(--mesh-border);
   border-radius: var(--mesh-radius-sm);
+  background: var(--mesh-surface);
   color: var(--mesh-nav-text);
-  font-size: 13px;
-  font-weight: 600;
+  font: 500 13px var(--mesh-font);
+  white-space: nowrap;
+  cursor: pointer;
 }
 
-.mesh-lang:hover { background: var(--mesh-surface-2); color: var(--mesh-text); text-decoration: none; }
+.mesh-lang:hover { background: var(--mesh-surface-2); color: var(--mesh-text); }
+
+.mesh-lang .ti-language { font-size: 16px; }
+
+/* On a phone, the icon and its code. */
+.mesh-lang .code { display: none; }
+
+.mesh-lang-menu {
+  position: fixed;
+  inset: 50px max(28px, calc((100vw - 1280px) / 2 + 28px)) auto auto;
+  min-width: 150px;
+  margin: 0;
+  padding: 6px;
+  border: 1px solid var(--mesh-border-strong);
+  border-radius: var(--mesh-radius);
+  background: var(--mesh-surface);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 14%);
+}
+
+.mesh-lang-menu a {
+  display: block;
+  padding: 7px 12px;
+  border-radius: var(--mesh-radius-sm);
+  color: var(--mesh-text);
+  font-size: 14px;
+}
+
+.mesh-lang-menu a:hover { background: var(--mesh-surface-2); text-decoration: none; }
+.mesh-lang-menu a[aria-current] { background: var(--mesh-soft); color: var(--mesh-primary); font-weight: 600; }
 
 /* --- the content --------------------------------------------------------- */
 
@@ -373,11 +438,56 @@ p, figure, h1, h2, h3 { margin: 0; }
 
 .card-section > p { font-size: 14px; color: var(--mesh-muted); }
 
-.mesh-columns {
+/* A word beside a card's title: the network it is for, or how far along it is. */
+.mesh-badge {
+  margin-left: auto;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--mesh-soft);
+  color: var(--mesh-primary);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* The projects, side by side, each in its own colour. */
+.mesh-projects {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
   gap: 12px;
 }
+
+.mesh-projects .card-section + .card-section { margin-top: 0; }
+.mesh-project { color: var(--mesh-text); }
+.mesh-project .mesh-logo { width: 26px; height: 26px; }
+.mesh-project .section-header { font-size: 18px; }
+.mesh-project > p { flex: 1 0 auto; font-size: 15px; }
+.mesh-project .mesh-actions { margin-top: 4px; }
+
+.mesh-project-soon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--mesh-border);
+  border-radius: var(--mesh-radius-sm);
+  background: var(--mesh-soft);
+  color: var(--mesh-primary);
+  font-weight: 600;
+}
+
+.mesh-project-soon .mesh-logo { width: 88px; height: 88px; }
+
+.mesh-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  gap: 12px;
+}
+
+/* Two to a row at most, with room for a command. */
+.mesh-columns.is-pairs { grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); }
 
 .mesh-columns .card-section + .card-section { margin-top: 0; }
 .mesh-columns + .card-section { margin-top: 12px; }
@@ -419,6 +529,9 @@ pre code { font-size: inherit; }
 .mesh-footer a:hover { color: var(--mesh-primary); text-decoration: none; }
 .mesh-footer .heart { color: #d93848; }
 
+/* What a line break must not part: a name, a place and its flag. */
+.mesh-footer .together { white-space: nowrap; }
+
 /* Flags as pictures: emoji flags do not show on Windows. */
 .mesh-footer .flag {
   height: 0.95em;
@@ -431,12 +544,18 @@ pre code { font-size: inherit; }
   .mesh-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 960px) {
   .mesh-nav .wide { display: none; }
 }
 
 @media (max-width: 700px) {
-  .mesh-header-inner { padding: 0 14px; gap: 12px; }
+  .mesh-header-inner { padding: 0 14px; gap: 8px; }
+  .mesh-brand { gap: 6px; }
+  .mesh-nav a { padding: 0 8px; font-size: 13.5px; }
+  .mesh-lang { gap: 4px; padding: 0 8px; }
+  .mesh-lang .name, .mesh-lang .ti-chevron-down { display: none; }
+  .mesh-lang .code { display: inline; }
+  .mesh-lang-menu { right: 14px; }
   .mesh-content { padding: 12px 14px 32px; }
   .mesh-hero { padding-top: 24px; }
   .mesh-hero h1 { font-size: 28px; }
@@ -445,4 +564,9 @@ pre code { font-size: inherit; }
   .mesh-features { grid-template-columns: minmax(0, 1fr); }
   .card-section { padding: 12px 14px 14px; }
   .mesh-footer-inner { flex-direction: column; text-align: center; padding: 16px 14px; }
+}
+
+/* The narrowest phones: the mark alone, so that the rest stays on its row. */
+@media (max-width: 379px) {
+  .mesh-brand { font-size: 0; gap: 0; }
 }
