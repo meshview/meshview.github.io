@@ -19,15 +19,14 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 SITE = "https://meshview.github.io/"
 
-# code: its own name, its folder, og:locale and the language of its screenshots of
-# Planet, which is only in English and Spanish.
+# code: its own name, its folder and og:locale.
 # English comes first, without a folder: its addresses are everybody's way in,
 # and choose the visitor's language (templates/language.js).
 LANGUAGES = {
-    "en": ("English", "", "en_GB", "en"),
-    "es": ("Español", "es/", "es_ES", "es"),
-    "gl": ("Galego", "gl/", "gl_ES", "es"),
-    "pt": ("Português", "pt/", "pt_PT", "en"),
+    "en": ("English", "", "en_GB"),
+    "es": ("Español", "es/", "es_ES"),
+    "gl": ("Galego", "gl/", "gl_ES"),
+    "pt": ("Português", "pt/", "pt_PT"),
 }
 
 # template: the page's folder.
@@ -40,15 +39,15 @@ PAGES = {
 
 
 def values(code, page):
-    name, folder, locale, shots = LANGUAGES[code]
+    name, folder, locale = LANGUAGES[code]
     root = "../" * (folder + page).count("/") or "./"
-    alternates = [(c, SITE + f + page) for c, (_, f, _, _) in LANGUAGES.items()]
+    alternates = [(c, SITE + f + page) for c, (_, f, _) in LANGUAGES.items()]
     alternates.append(("x-default", SITE + page))
     menu = []
     # The page's own language first, the rest by name.
     order = sorted(LANGUAGES, key=lambda other: (other != code, LANGUAGES[other][0]))
     for other in order:
-        its_name, its_folder, _, _ = LANGUAGES[other]
+        its_name, its_folder, _ = LANGUAGES[other]
         # The bare address goes to the visitor's language: ask it for English.
         ask = "" if its_folder else f"?lang={other}"
         current = ' aria-current="true"' if other == code else ""
@@ -68,7 +67,6 @@ def values(code, page):
         "folder": folder,
         "root": root,
         "home": root + folder,
-        "shots": shots,
         "locale": locale,
         "language_script": "<script>\n" + script + "\n    </script>",
         "alternates": "\n    ".join(
@@ -86,7 +84,7 @@ def values(code, page):
 def main():
     check = "--check" in sys.argv[1:]
     failed = False
-    for code, (_, folder, _, _) in LANGUAGES.items():
+    for code, (_, folder, _) in LANGUAGES.items():
         catalog = {} if code == "en" else json.loads((HERE / f"lang/{code}.json").read_text())
         used, missing = set(), {}
 
