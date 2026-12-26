@@ -44,7 +44,10 @@ def values(code, page):
     alternates = [(c, SITE + f + page) for c, (_, f, _, _) in LANGUAGES.items()]
     alternates.append(("x-default", SITE + page))
     menu = []
-    for other, (its_name, its_folder, _, _) in LANGUAGES.items():
+    # The page's own language first, the rest by name.
+    order = sorted(LANGUAGES, key=lambda other: (other != code, LANGUAGES[other][0]))
+    for other in order:
+        its_name, its_folder, _, _ = LANGUAGES[other]
         # The bare address goes to the visitor's language: ask it for English.
         ask = "" if its_folder else f"?lang={other}"
         current = ' aria-current="true"' if other == code else ""
