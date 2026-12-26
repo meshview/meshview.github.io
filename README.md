@@ -55,22 +55,22 @@ two under `core/`, `/core/` itself, `shots/en-dashboard.webp` and
 READMEs link to them.
 
 The screenshots in `shots/` are WebP, 1600×900, light and in the language of
-their page, but for Core and Planet, which are only in English and Spanish: the
-Galician pages show the Spanish ones and the Portuguese the English (the last
-field of `LANGUAGES`); the `nodes-technical` ones, dark and in the technical
-style. Those of Meshview are from O Zulo's mesh, with the green accent; those of
-Meshview Core, `core-*`, from its MeshCore instance, with tile, its default.
-None shows what anybody writes in the chat. Those of Meshview Planet,
-`planet-*`, have real nodes, but the addresses of the instances are made up: the
-website names no public one. `og.png`, `meshview/og.png`, `core/og.png` and
-`planet/og.png` are the images a link to each page shows where it is pasted,
-1200×630. `og-instance.png`, the same size, is the one a link to a Meshview
-instance shows when the instance has no `domain` configured to serve its own
-from: the same picture Meshview carries, its mark and name with no words that
-might not fit the instance. `og-instance-node.png` is its picture for a link to
-a node, 600×600 to show small beside the node's details: the mark of a node,
-with Meshview's in a corner. Under `core/`, the same two for Meshview Core, the
-pictures it carries, in its colours.
+their page, but for Planet, which is only in English and Spanish: the Galician
+pages show the Spanish ones and the Portuguese the English (the last field of
+`LANGUAGES`); the `nodes-technical` ones, dark and in the technical style. Those
+of Meshview are from O Zulo's mesh, with the green accent; those of Meshview
+Core, `core-*`, from its MeshCore instance, with tile, its default. None shows
+what anybody writes in the chat. Those of Meshview Planet, `planet-*`, have real
+nodes, but the addresses of the instances are made up: the website names no
+public one. `og.png`, `meshview/og.png`, `core/og.png` and `planet/og.png` are
+the images a link to each page shows where it is pasted, 1200×630.
+`og-instance.png`, the same size, is the one a link to a Meshview instance shows
+when the instance has no `domain` configured to serve its own from: the same
+picture Meshview carries, its mark and name with no words that might not fit the
+instance. `og-instance-node.png` is its picture for a link to a node, 600×600 to
+show small beside the node's details: the mark of a node, with Meshview's in a
+corner. Under `core/`, the same two for Meshview Core, the pictures it carries,
+in its colours.
 
 To look at it before publishing:
 
