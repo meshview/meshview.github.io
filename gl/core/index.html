@@ -1,0 +1,310 @@
+<!doctype html>
+<!--
+  SPDX-License-Identifier: AGPL-3.0-or-later
+  Copyright (C) 2026 Óscar García Amor <ogarcia@connectical.com>
+
+  Written by build.py from templates/core.html: change that one.
+-->
+<html lang="gl" data-accent="tile">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      (() => {
+        const folders = {"en": "", "es": "es/", "gl": "gl/", "pt": "pt/"}, here = "gl", root = "../../", page = "core/";
+        const recall = () => { try { return localStorage.getItem("meshview-lang"); } catch { return null; } };
+        const remember = code => { try { localStorage.setItem("meshview-lang", code); } catch { /* not kept */ } };
+        const known = code => Object.hasOwn(folders, code ?? "") ? code : null;
+        const base = code => known(code?.toLowerCase().split(/[-_]/)[0]);
+        const asked = base(new URLSearchParams(location.search).get("lang"));
+        if (asked) remember(asked);
+        const wanted = asked || (here === "en"
+          ? known(recall()) || (navigator.languages || []).map(base).find(Boolean) || "en"
+          : here);
+        if (wanted !== here) location.replace(root + folders[wanted] + page + (wanted === "en" ? "?lang=en" : "") + location.hash);
+        else if (asked) history.replaceState(null, "", location.pathname + location.hash);
+        addEventListener("click", event => {
+          const link = event.target.closest?.(".mesh-lang-menu a");
+          if (link) remember(link.hreflang);
+        });
+      })();
+    </script>
+    <title>Meshview Core — monitorización en tempo real de mallas MeshCore</title>
+
+    <meta name="description" content="Meshview Core le unha malla MeshCore a partir do que publican os seus observadores por MQTT e amósaa en directo: un mapa dos seus nodos e ligazóns, os paquetes que envían, como se propagou cada un, as súas canles públicas e estatísticas de todo iso. Un único binario estático, escrito en Rust." />
+    <link rel="canonical" href="https://meshview.github.io/gl/core/" />
+    <link rel="alternate" hreflang="en" href="https://meshview.github.io/core/" />
+    <link rel="alternate" hreflang="es" href="https://meshview.github.io/es/core/" />
+    <link rel="alternate" hreflang="gl" href="https://meshview.github.io/gl/core/" />
+    <link rel="alternate" hreflang="pt" href="https://meshview.github.io/pt/core/" />
+    <link rel="alternate" hreflang="x-default" href="https://meshview.github.io/core/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Meshview Core" />
+    <meta property="og:title" content="Meshview Core — monitorización en tempo real de mallas MeshCore" />
+    <meta property="og:description" content="Un mapa en directo dunha malla MeshCore, cos seus nodos, ligazóns de radio, paquetes, trazas, chat e estatísticas, desde MQTT. Un único binario estático, escrito en Rust." />
+    <meta property="og:url" content="https://meshview.github.io/gl/core/" />
+    <meta property="og:image" content="https://meshview.github.io/core/og.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A marca de Meshview Core, catro nodos dunha malla, xunto ao seu nome e unha liña en inglés: monitorización en tempo real de mallas MeshCore" />
+    <meta property="og:locale" content="gl_ES" />
+    <meta property="og:locale:alternate" content="en_GB" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta property="og:locale:alternate" content="pt_PT" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="../../favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#2c1b14" media="(prefers-color-scheme: dark)" />
+
+    <link rel="preload" href="../../fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../../meshview.css" />
+  </head>
+
+  <body>
+    <header class="mesh-header">
+      <div class="mesh-header-inner">
+        <a class="mesh-brand" href="../../gl/">
+          <svg class="mesh-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7.81 21.77L9.56 17.7M17.38 15.08L22.01 17.72M10.41 24.68L21.59 21.32M17.63 9.4L20.82 7.93"/><circle cx="6" cy="26" r="3"/><circle cx="12" cy="12" r="4.6" fill="currentColor"/><circle cx="26" cy="20" r="3"/><circle cx="25" cy="6" r="3"/></svg>
+          Meshview
+        </a>
+        <nav class="mesh-nav" aria-label="Seccións">
+          <a href="../../gl/meshview/">Meshtastic</a>
+          <a href="../../gl/core/" aria-current="page">MeshCore</a>
+          <a class="wide" href="#features">Que fai</a>
+          <a class="wide" href="#screens">Capturas</a>
+          <a class="wide" href="#running">Executalo</a>
+          <a class="wide" href="https://github.com/meshview/core/tree/master/docs">Docs<span class="mesh-nav-external" aria-hidden="true">↗</span></a>
+          <a class="wide" href="https://github.com/meshview/core">GitHub<span class="mesh-nav-external" aria-hidden="true">↗</span></a>
+        </nav>
+        <button type="button" class="mesh-lang" popovertarget="languages" aria-label="Idioma: Galego"><span class="ti ti-language" aria-hidden="true"></span><span class="name">Galego</span><span class="code" aria-hidden="true">GL</span><span class="ti ti-chevron-down" aria-hidden="true"></span></button>
+        <div id="languages" class="mesh-lang-menu" popover>
+          <a href="../../core/?lang=en" hreflang="en" lang="en">English</a>
+          <a href="../../es/core/" hreflang="es" lang="es">Español</a>
+          <a href="../../gl/core/" hreflang="gl" lang="gl" aria-current="true">Galego</a>
+          <a href="../../pt/core/" hreflang="pt" lang="pt">Português</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="mesh-content">
+      <section class="mesh-hero">
+        <h1>A túa malla MeshCore, <span>en directo</span>.</h1>
+        <p class="lead">
+          Meshview Core le unha rede mallada MeshCore a partir dos observadores que a publican nun broker MQTT, e amósaa segundo acontece: un mapa dos seus nodos e as ligazóns entre eles, os paquetes que envían e como se propagou cada un, as súas canles públicas e estatísticas de todo iso.
+        </p>
+        <p class="note">
+          Un único binario estático con toda a web dentro, baixo a GNU AGPL, versión 3 ou posterior. Xa dá servizo a unha malla pública.
+        </p>
+        <div class="mesh-actions">
+          <a class="mesh-button is-primary" href="#running">Executalo</a>
+          <a class="mesh-button" href="https://github.com/meshview/core/releases/latest"><span class="ti ti-download" aria-hidden="true"></span> Última versión</a>
+          <a class="mesh-button" href="https://github.com/meshview/core"><span class="ti ti-brand-github" aria-hidden="true"></span> Código en GitHub</a>
+        </div>
+      </section>
+
+      <section id="features">
+        <div class="mesh-features">
+          <div class="mesh-feature">
+            <span class="mesh-feature-icon" aria-hidden="true"><span class="ti ti-map-2"></span></span>
+            <h3>Mapa en directo</h3>
+            <p>Cada nodo con posición, coloreado segundo o seu tipo, as ligazóns entre eles e cada paquete percorrendo o seu camiño segundo se oe. Cun modo quiosco para unha pantalla na parede.</p>
+          </div>
+          <div class="mesh-feature">
+            <span class="mesh-feature-icon" aria-hidden="true"><span class="ti ti-route"></span></span>
+            <h3>Como se propagou un paquete</h3>
+            <p>Quen oíu cada paquete, con que sinal e a través de que saltos, en forma de árbore e sobre o mapa. E cada traza completa, co sinal de cada paso.</p>
+          </div>
+          <div class="mesh-feature">
+            <span class="mesh-feature-icon" aria-hidden="true"><span class="ti ti-id"></span></span>
+            <h3>Unha páxina por nodo</h3>
+            <p>Os seus anuncios e o seu contacto nun código QR, ata onde debería chegar, comprobacións que sinalan o que o seu dono pode corrixir e, se é observador, a súa batería, ruído e tempo de emisión.</p>
+          </div>
+          <div class="mesh-feature">
+            <span class="mesh-feature-icon" aria-hidden="true"><span class="ti ti-antenna"></span></span>
+            <h3>A radio</h3>
+            <p>Os veciños de cada nodo, segundo os camiños nos que aparece, e quen oe os seus anuncios, a que distancia e con que calidade.</p>
+          </div>
+          <div class="mesh-feature">
+            <span class="mesh-feature-icon" aria-hidden="true"><span class="ti ti-affiliate"></span></span>
+            <h3>Grafo da malla e nodos destacados</h3>
+            <p>As ligazóns de toda a malla, nun ou en ambos os sentidos, os nodos que máis retransmiten e aqueles cuxos anuncios chegan máis lonxe.</p>
+          </div>
+          <div class="mesh-feature">
+            <span class="mesh-feature-icon" aria-hidden="true"><span class="ti ti-chart-line"></span></span>
+            <h3>Chat e estatísticas</h3>
+            <p>Public, as canles que configures e as canles hashtag que atopa, con busca no servidor, e o que move a malla, hora a hora e día a día.</p>
+          </div>
+          <div class="mesh-feature">
+            <span class="mesh-feature-icon" aria-hidden="true"><span class="ti ti-broadcast"></span></span>
+            <h3>Só o que se pode comprobar</h3>
+            <p>Os paquetes lense como os le o firmware. Un nodo só sae dun anuncio coa sinatura válida, e un salto só recibe nome se ningún outro nodo coñecido encaixa.</p>
+          </div>
+          <div class="mesh-feature">
+            <span class="mesh-feature-icon" aria-hidden="true"><span class="ti ti-router"></span></span>
+            <h3>De MQTT á túa base de datos</h3>
+            <p>MQTT 5 ou 3.1.1, por TCP ou WebSocket, en claro ou con TLS, a SQLite ou PostgreSQL. Nun só proceso, ou nun que escribe e varios que serven a web.</p>
+          </div>
+          <div class="mesh-feature">
+            <span class="mesh-feature-icon" aria-hidden="true"><span class="ti ti-link"></span></span>
+            <h3>Unha API</h3>
+            <p>Versionada, e documentada polo propio servidor nunha referencia interactiva, en español e inglés.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="screens">
+        <div class="data-heading">
+          <h2>Capturas</h2>
+          <p>A malla de Galicia e os seus arredores, tal como a amosa Meshview Core.</p>
+        </div>
+
+        <figure class="card-section">
+          <div class="card-head"><span class="ti ti-map-2" aria-hidden="true"></span><h3 class="section-header">Resumo da malla</h3></div>
+          <img
+            src="../../shots/core-es-dashboard.webp" width="1600" height="900"
+            alt="A páxina de inicio: unha lista de nodos na que buscar xunto a un mapa de Galicia cuberto de nodos e das ligazóns entre eles, e o tráfico en directo debaixo."
+          />
+          <p>Os nodos, as ligazóns entre eles nas últimas horas e cada paquete segundo se oe.</p>
+        </figure>
+
+        <figure class="card-section">
+          <div class="card-head"><span class="ti ti-route" aria-hidden="true"></span><h3 class="section-header">Como se propagou un paquete</h3></div>
+          <img
+            src="../../shots/core-es-packet.webp" width="1600" height="900" loading="lazy"
+            alt="A páxina dun paquete: un mapa co camiño que seguiu de nodo en nodo por Galicia e, debaixo, unha árbore que se ramifica de salto en salto ata os observadores que o oíron."
+          />
+          <p>Desde onde saíu, unha póla por cada camiño polo que o oíron os observadores, sobre o mapa e en forma de árbore.</p>
+        </figure>
+
+        <figure class="card-section">
+          <div class="card-head"><span class="ti ti-id" aria-hidden="true"></span><h3 class="section-header">Nodo</h3></div>
+          <img
+            src="../../shots/core-es-node.webp" width="1600" height="900" loading="lazy"
+            alt="A páxina dun repetidor: a súa identidade, tipo, localización e actividade, e un mapa coa súa cobertura predita debuxada arredor."
+          />
+          <p>Quen é, onde está, cada canto se anuncia e ata onde debería chegar.</p>
+        </figure>
+
+        <figure class="card-section">
+          <div class="card-head"><span class="ti ti-antenna" aria-hidden="true"></span><h3 class="section-header">Radio</h3></div>
+          <img
+            src="../../shots/core-es-radio.webp" width="1600" height="900" loading="lazy"
+            alt="A páxina de radio dun nodo: un mapa con liñas desde o nodo ata os seus veciños por toda Galicia."
+          />
+          <p>Os seus veciños, nun ou en ambos os sentidos, segundo os camiños dos paquetes que pasaron por el.</p>
+        </figure>
+
+        <figure class="card-section">
+          <div class="card-head"><span class="ti ti-route" aria-hidden="true"></span><h3 class="section-header">Traza</h3></div>
+          <img
+            src="../../shots/core-es-trace.webp" width="1600" height="900" loading="lazy"
+            alt="Unha traza debuxada como un grafo: frechas de nodo en nodo ao longo da ruta, cada unha co seu sinal en decibelios."
+          />
+          <p>A ruta completa, ida e volta, co sinal de cada paso.</p>
+        </figure>
+
+        <figure class="card-section">
+          <div class="card-head"><span class="ti ti-affiliate" aria-hidden="true"></span><h3 class="section-header">Grafo da malla</h3></div>
+          <img
+            src="../../shots/core-es-graph.webp" width="1600" height="900" loading="lazy"
+            alt="O grafo da malla cun repetidor elixido: as ligazóns cos seus veciños destacan sobre o resto da malla, que se atenúa."
+          />
+          <p>Todas as ligazóns das últimas horas. Ao elixir un nodo destacan as súas.</p>
+        </figure>
+
+        <figure class="card-section">
+          <div class="card-head"><span class="ti ti-chart-line" aria-hidden="true"></span><h3 class="section-header">Estatísticas da malla</h3></div>
+          <img
+            src="../../shots/core-es-stats.webp" width="1600" height="900" loading="lazy"
+            alt="A páxina de estatísticas: totais de nodos, paquetes, veces oídos e observadores, e gráficas de paquetes e nodos por día, tipos de paquete e rutas."
+          />
+          <p>Día a día, a partir de instantáneas diarias que sobreviven aos paquetes dos que saíron.</p>
+        </figure>
+
+        <figure class="card-section">
+          <div class="card-head"><span class="ti ti-id" aria-hidden="true"></span><h3 class="section-header">Nodos da rede</h3></div>
+          <img
+            src="../../shots/core-es-nodes.webp" width="1600" height="900" loading="lazy"
+            alt="A lista de nodos: unha táboa co seu tipo, a súa posición, cando se viron por última vez e a súa clave, con filtros enriba."
+          />
+          <p>Filtrados, ordenados e paxinados polo servidor, para que miles de nodos sigan indo áxiles.</p>
+        </figure>
+
+        <figure class="card-section">
+          <div class="card-head"><span class="ti ti-palette" aria-hidden="true"></span><h3 class="section-header">Estilo técnico</h3></div>
+          <img
+            src="../../shots/core-es-nodes-technical.webp" width="1600" height="900" loading="lazy"
+            alt="A mesma lista de nodos no estilo técnico, en escuro: unha táboa máis densa, de esquinas rectas e cifras en monoespazada."
+          />
+          <p>A mesma lista no estilo técnico, en escuro: máis densa e de esquinas rectas.</p>
+        </figure>
+
+        <figure class="card-section">
+          <div class="card-head"><span class="ti ti-link" aria-hidden="true"></span><h3 class="section-header">Referencia da API</h3></div>
+          <img
+            src="../../shots/core-es-api.webp" width="1600" height="900" loading="lazy"
+            alt="A referencia da API: as súas convencións, cos endpoints agrupados ao seu carón."
+          />
+          <p>En <code>/api/docs</code> de cada Meshview Core, xerada a partir do código que responde.</p>
+        </figure>
+      </section>
+
+      <section id="running">
+        <div class="data-heading">
+          <h2>Executalo</h2>
+          <p>Un contedor ou un binario, un ficheiro de configuración e un broker que ler.</p>
+        </div>
+
+        <div class="mesh-columns is-pairs">
+          <div class="card-section">
+            <div class="card-head"><span class="ti ti-download" aria-hidden="true"></span><h3 class="section-header">Contedor</h3></div>
+            <pre><code>podman run -d --name meshview-core \
+  -p 8082:8082 \
+  -v meshview-core-data:/data \
+  -v ./config.toml:/etc/meshview-core/config.toml:ro \
+  ghcr.io/meshview/core:latest</code></pre>
+            <p>A base de datos vive en <code>/data</code>, e a configuración, de só lectura, en <code>/etc/meshview-core</code>. <code>latest</code> é a última versión publicada, e cada versión ten a súa propia etiqueta, para <code>amd64</code> e <code>arm64</code>.</p>
+            <p>Vaiche o risco? <code>master</code> reconstrúese con cada cambio: o de mañá hoxe mesmo, con fallos garantidos, sen custo adicional e sen promesas sobre a túa base de datos.</p>
+          </div>
+
+          <div class="card-section">
+            <div class="card-head"><span class="ti ti-broadcast" aria-hidden="true"></span><h3 class="section-header">Configuración</h3></div>
+            <pre><code>[mqtt]
+server = "mqtt.example.org"
+topics = ["meshcore/#"]
+
+[site]
+title = "A nosa malla"</code></pre>
+            <p>En TOML, e calquera clave pode vir tamén do contorno, como <code>MESHVIEW_CORE_MQTT__SERVER</code>. Mira a <a href="https://github.com/meshview/core/blob/master/docs/configuration.md">referencia de configuración</a> e a <a href="https://github.com/meshview/core/blob/master/docs/deployment.md">guía de despregamento</a>.</p>
+          </div>
+
+          <div class="card-section">
+            <div class="card-head"><span class="ti ti-router" aria-hidden="true"></span><h3 class="section-header">Binario</h3></div>
+            <pre><code>tar -xzf meshview-core-*-amd64.tar.gz
+./meshview-core --config config.toml</code></pre>
+            <p>Para Linux, desde a <a href="https://github.com/meshview/core/releases/latest">última versión</a>, para <code>amd64</code> e <code>arm64</code>. Non necesita nada máis instalado, e serve a web no porto 8082.</p>
+          </div>
+
+          <div class="card-section">
+            <div class="card-head"><span class="ti ti-antenna" aria-hidden="true"></span><h3 class="section-header">Observadores</h3></div>
+            <p>Meshview Core oe a malla a través dos seus observadores: nodos que publican nun broker MQTT cada paquete que reciben. Deles só toma a súa clave e cada paquete tal como ía polo aire, sexa cal sexa o programa que usen.</p>
+            <p>Váleche o teu propio observador, ou o broker dunha comunidade que xa reúna varios. Na documentación está <a href="https://github.com/meshview/core/blob/master/docs/ingestion.md">o que teñen que publicar</a>.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="mesh-footer">
+      <div class="mesh-footer-inner">
+        <p>Feito con <span class="heart" aria-label="amor">♥</span> en Galicia, España, <span class="together">Europa <img class="flag" src="../../flags/eu.svg" width="21" height="14" alt=""></span> <span class="together">por Óscar García Amor</span></p>
+        <a href="https://github.com/meshview/core"><span class="ti ti-brand-github" aria-hidden="true"></span> Meshview Core en GitHub</a>
+      </div>
+    </footer>
+  </body>
+</html>

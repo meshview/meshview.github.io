@@ -11,7 +11,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script>
       (() => {
-        const folders = {"en": "", "es": "es/"}, here = "es", root = "../../", page = "meshview/";
+        const folders = {"en": "", "es": "es/", "gl": "gl/", "pt": "pt/"}, here = "es", root = "../../", page = "meshview/";
         const recall = () => { try { return localStorage.getItem("meshview-lang"); } catch { return null; } };
         const remember = code => { try { localStorage.setItem("meshview-lang", code); } catch { /* not kept */ } };
         const known = code => Object.hasOwn(folders, code ?? "") ? code : null;
@@ -35,6 +35,8 @@
     <link rel="canonical" href="https://meshview.github.io/es/meshview/" />
     <link rel="alternate" hreflang="en" href="https://meshview.github.io/meshview/" />
     <link rel="alternate" hreflang="es" href="https://meshview.github.io/es/meshview/" />
+    <link rel="alternate" hreflang="gl" href="https://meshview.github.io/gl/meshview/" />
+    <link rel="alternate" hreflang="pt" href="https://meshview.github.io/pt/meshview/" />
     <link rel="alternate" hreflang="x-default" href="https://meshview.github.io/meshview/" />
 
     <meta property="og:type" content="website" />
@@ -49,6 +51,8 @@
     <meta property="og:image:alt" content="La marca de Meshview Rust, cuatro nodos de una malla, junto a su nombre y una línea en inglés: monitorización en tiempo real de mallas Meshtastic" />
     <meta property="og:locale" content="es_ES" />
     <meta property="og:locale:alternate" content="en_GB" />
+    <meta property="og:locale:alternate" content="gl_ES" />
+    <meta property="og:locale:alternate" content="pt_PT" />
     <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
@@ -82,6 +86,8 @@
         <div id="languages" class="mesh-lang-menu" popover>
           <a href="../../meshview/?lang=en" hreflang="en" lang="en">English</a>
           <a href="../../es/meshview/" hreflang="es" lang="es" aria-current="true">Español</a>
+          <a href="../../gl/meshview/" hreflang="gl" lang="gl">Galego</a>
+          <a href="../../pt/meshview/" hreflang="pt" lang="pt">Português</a>
         </div>
       </div>
     </header>

@@ -1,0 +1,301 @@
+<!doctype html>
+<!--
+  SPDX-License-Identifier: AGPL-3.0-or-later
+  Copyright (C) 2026 Óscar García Amor <ogarcia@connectical.com>
+
+  Written by build.py from templates/meshview.html: change that one.
+-->
+<html lang="pt" data-accent="green">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      (() => {
+        const folders = {"en": "", "es": "es/", "gl": "gl/", "pt": "pt/"}, here = "pt", root = "../../", page = "meshview/";
+        const recall = () => { try { return localStorage.getItem("meshview-lang"); } catch { return null; } };
+        const remember = code => { try { localStorage.setItem("meshview-lang", code); } catch { /* not kept */ } };
+        const known = code => Object.hasOwn(folders, code ?? "") ? code : null;
+        const base = code => known(code?.toLowerCase().split(/[-_]/)[0]);
+        const asked = base(new URLSearchParams(location.search).get("lang"));
+        if (asked) remember(asked);
+        const wanted = asked || (here === "en"
+          ? known(recall()) || (navigator.languages || []).map(base).find(Boolean) || "en"
+          : here);
+        if (wanted !== here) location.replace(root + folders[wanted] + page + (wanted === "en" ? "?lang=en" : "") + location.hash);
+        else if (asked) history.replaceState(null, "", location.pathname + location.hash);
+        addEventListener("click", event => {
+          const link = event.target.closest?.(".mesh-lang-menu a");
+          if (link) remember(link.hreflang);
+        });
+      })();
+    </script>
+    <title>Meshview Rust — monitorização em tempo real de malhas Meshtastic</title>
+
+    <meta name="description" content="O Meshview Rust lê uma malha Meshtastic a partir de MQTT e mostra-a em direto: um mapa dos seus nós, os pacotes que enviam, os caminhos que seguem, quem ouve quem e estatísticas de tudo isso. Um único binário estático, escrito em Rust." />
+    <link rel="canonical" href="https://meshview.github.io/pt/meshview/" />
+    <link rel="alternate" hreflang="en" href="https://meshview.github.io/meshview/" />
+    <link rel="alternate" hreflang="es" href="https://meshview.github.io/es/meshview/" />
+    <link rel="alternate" hreflang="gl" href="https://meshview.github.io/gl/meshview/" />
+    <link rel="alternate" hreflang="pt" href="https://meshview.github.io/pt/meshview/" />
+    <link rel="alternate" hreflang="x-default" href="https://meshview.github.io/meshview/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Meshview Rust" />
+    <meta property="og:title" content="Meshview Rust — monitorização em tempo real de malhas Meshtastic" />
+    <meta property="og:description" content="Um mapa em direto de uma malha Meshtastic, com os seus nós, ligações de rádio, traceroutes, chat e estatísticas, a partir de MQTT. Um único binário estático, escrito em Rust." />
+    <meta property="og:url" content="https://meshview.github.io/pt/meshview/" />
+    <meta property="og:image" content="https://meshview.github.io/meshview/og.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A marca do Meshview Rust, quatro nós de uma malha, junto ao seu nome e a uma linha em inglês: monitorização em tempo real de malhas Meshtastic" />
+    <meta property="og:locale" content="pt_PT" />
+    <meta property="og:locale:alternate" content="en_GB" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta property="og:locale:alternate" content="gl_ES" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="../../favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#151f1a" media="(prefers-color-scheme: dark)" />
+
+    <link rel="preload" href="../../fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../../meshview.css" />
+  </head>
+
+  <body>
+    <header class="mesh-header">
+      <div class="mesh-header-inner">
+        <a class="mesh-brand" href="../../pt/">
+          <svg class="mesh-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7.81 21.77L9.56 17.7M17.38 15.08L22.01 17.72M10.41 24.68L21.59 21.32M17.63 9.4L20.82 7.93"/><circle cx="6" cy="26" r="3"/><circle cx="12" cy="12" r="4.6" fill="currentColor"/><circle cx="26" cy="20" r="3"/><circle cx="25" cy="6" r="3"/></svg>
+          Meshview
+        </a>
+        <nav class="mesh-nav" aria-label="Secções">
+          <a href="../../pt/meshview/" aria-current="page">Meshtastic</a>
+          <a href="../../pt/core/">MeshCore</a>
+          <a class="wide" href="#features">O que faz</a>
+          <a class="wide" href="#screens">Capturas</a>
+          <a class="wide" href="#running">Executar</a>
+          <a class="wide" href="https://github.com/meshview/meshview/tree/master/docs">Docs<span class="mesh-nav-external" aria-hidden="true">↗</span></a>
+          <a class="wide" href="https://github.com/meshview/meshview">GitHub<span class="mesh-nav-external" aria-hidden="true">↗</span></a>
+        </nav>
+        <button type="button" class="mesh-lang" popovertarget="languages" aria-label="Idioma: Português"><span class="ti ti-language" aria-hidden="true"></span><span class="name">Português</span><span class="code" aria-hidden="true">PT</span><span class="ti ti-chevron-down" aria-hidden="true"></span></button>
+        <div id="languages" class="mesh-lang-menu" popover>
+          <a href="../../meshview/?lang=en" hreflang="en" lang="en">English</a>
+          <a href="../../es/meshview/" hreflang="es" lang="es">Español</a>
+          <a href="../../gl/meshview/" hreflang="gl" lang="gl">Galego</a>
+          <a href="../../pt/meshview/" hreflang="pt" lang="pt" aria-current="true">Português</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="mesh-content">
+      <section class="mesh-hero">
+        <h1>A sua malha Meshtastic, <span>em direto</span>.</h1>
+        <p class="lead">
+          O Meshview Rust lê uma rede em malha Meshtastic a partir de um broker MQTT e mostra-a à medida que acontece: um mapa dos seus nós, os pacotes que enviam, os caminhos que esses pacotes seguem, quem ouve quem e estatísticas de tudo isso.
+        </p>
+        <p class="note">
+          Um único binário estático com toda a web lá dentro, sob a GNU AGPL, versão 3 ou posterior. Já serve uma malha pública.
+        </p>
+        <div class="mesh-actions">
+          <a class="mesh-button is-primary" href="#running">Executar</a>
+          <a class="mesh-button" href="https://github.com/meshview/meshview/releases/latest"><span class="ti ti-download" aria-hidden="true"></span> Última versão</a>
+          <a class="mesh-button" href="https://github.com/meshview/meshview"><span class="ti ti-brand-github" aria-hidden="true"></span> Código no GitHub</a>
+        </div>
+      </section>
+
+      <section id="features">
+        <div class="mesh-features">
+          <div class="mesh-feature">
+            <span class="mesh-feature-icon" aria-hidden="true"><span class="ti ti-map-2"></span></span>
+            <h3>Mapa em direto</h3>
+            <p>Cada nó que se ouve, colorido segundo o preset do seu canal, e cada pacote a piscar ao chegar. Com camadas de tráfego, precisão da posição e utilização do canal, e um modo quiosque para um ecrã na parede.</p>
+          </div>
+          <div class="mesh-feature">
+            <span class="mesh-feature-icon" aria-hidden="true"><span class="ti ti-id"></span></span>
+            <h3>Uma página por nó</h3>
+            <p>A sua telemetria, posição e pacotes, um código QR para o adicionar como contacto, até onde deveria chegar e verificações que apontam o que o dono pode corrigir.</p>
+          </div>
+          <div class="mesh-feature">
+            <span class="mesh-feature-icon" aria-hidden="true"><span class="ti ti-antenna"></span></span>
+            <h3>O rádio</h3>
+            <p>Quem cada nó ouve e quem o ouve a ele, diretamente, como vizinhos ou através de que relés, e com que qualidade.</p>
+          </div>
+          <div class="mesh-feature">
+            <span class="mesh-feature-icon" aria-hidden="true"><span class="ti ti-route"></span></span>
+            <h3>Traceroutes e grafo da malha</h3>
+            <p>Cada traceroute de ida e volta, com o sinal de cada salto, e as ligações de toda a malha segundo a sua utilização ou o seu SNR.</p>
+          </div>
+          <div class="mesh-feature">
+            <span class="mesh-feature-icon" aria-hidden="true"><span class="ti ti-chart-line"></span></span>
+            <h3>Chat, rede semanal e estatísticas</h3>
+            <p>As mensagens públicas, por canal e com pesquisa no servidor, as saudações de cada semana e o que a malha transporta, dia a dia.</p>
+          </div>
+          <div class="mesh-feature">
+            <span class="mesh-feature-icon" aria-hidden="true"><span class="ti ti-palette"></span></span>
+            <h3>Ao gosto de cada visitante</h3>
+            <p>Em inglês ou espanhol, claro ou escuro, seis cores, um estilo suave ou outro técnico, e mapas de imagens ou vetoriais.</p>
+          </div>
+          <div class="mesh-feature">
+            <span class="mesh-feature-icon" aria-hidden="true"><span class="ti ti-broadcast"></span></span>
+            <h3>Do MQTT à sua base de dados</h3>
+            <p>MQTT 5 ou 3.1.1, em claro ou com TLS, para SQLite ou PostgreSQL, com limpeza e instantâneo diários e, em SQLite, cópias de segurança consistentes a pedido.</p>
+          </div>
+          <div class="mesh-feature">
+            <span class="mesh-feature-icon" aria-hidden="true"><span class="ti ti-router"></span></span>
+            <h3>Um processo, ou vários</h3>
+            <p>Tudo num só, ou um ingestor que escreve e tantos servidores web quantos se queira a ler ao seu lado, com sondas para Kubernetes.</p>
+          </div>
+          <div class="mesh-feature">
+            <span class="mesh-feature-icon" aria-hidden="true"><span class="ti ti-link"></span></span>
+            <h3>Uma API</h3>
+            <p>Versionada, e documentada pelo próprio servidor numa referência interativa, em inglês e espanhol.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="screens">
+        <div class="data-heading">
+          <h2>Capturas</h2>
+          <p>A malha que O Zulo recolhe, tal como o Meshview a mostra.</p>
+        </div>
+
+        <figure class="card-section">
+          <div class="card-head"><span class="ti ti-map-2" aria-hidden="true"></span><h3 class="section-header">Resumo da malha</h3></div>
+          <img
+            src="../../shots/en-dashboard.webp" width="1600" height="900"
+            alt="A página inicial da malha de O Zulo: uma lista de nós para pesquisar ao lado de um mapa do norte da Península Ibérica salpicado de nós, e o tráfego em direto por baixo."
+          />
+          <p>Centenas de nós no mapa, a lista ao lado para pesquisar e cada pacote à medida que é ouvido.</p>
+        </figure>
+
+        <figure class="card-section">
+          <div class="card-head"><span class="ti ti-id" aria-hidden="true"></span><h3 class="section-header">Nó</h3></div>
+          <img
+            src="../../shots/en-node.webp" width="1600" height="900" loading="lazy"
+            alt="A página de um nó: a sua identidade, dispositivo e rede, localização e atividade, um diagnóstico da sua configuração e um mapa com a sua cobertura prevista desenhada em redor."
+          />
+          <p>Quem é, o que tem, onde está, quanto é ouvido, o que pode falhar na sua configuração e até onde deveria chegar.</p>
+        </figure>
+
+        <figure class="card-section">
+          <div class="card-head"><span class="ti ti-antenna" aria-hidden="true"></span><h3 class="section-header">Radio</h3></div>
+          <img
+            src="../../shots/en-radio.webp" width="1600" height="900" loading="lazy"
+            alt="A página de rádio de um nó: um mapa da Corunha com linhas do nó para os que ouve e para os que o ouvem, coloridas segundo o seu sinal."
+          />
+          <p>Quem ouve e quem o ouve, no mapa e com a cor do seu sinal: diretamente, através de relés ou como vizinhos.</p>
+        </figure>
+
+        <figure class="card-section">
+          <div class="card-head"><span class="ti ti-route" aria-hidden="true"></span><h3 class="section-header">Traceroute</h3></div>
+          <img
+            src="../../shots/en-traceroute.webp" width="1600" height="900" loading="lazy"
+            alt="Um traceroute desenhado como grafo: setas verdes para a ida desde o nó que o iniciou até ao traçado, e vermelhas tracejadas para as voltas, cada uma com o seu sinal em decibéis."
+          />
+          <p>A ida a verde e as voltas a vermelho, com o sinal de cada salto.</p>
+        </figure>
+
+        <figure class="card-section">
+          <div class="card-head"><span class="ti ti-affiliate" aria-hidden="true"></span><h3 class="section-header">Grafo da malha</h3></div>
+          <img
+            src="../../shots/en-graph.webp" width="1600" height="900" loading="lazy"
+            alt="O grafo da malha do canal LongFast: nós coloridos pela sua função, unidos por setas com a cor do sinal ouvido em cada ligação."
+          />
+          <p>As ligações das últimas doze horas, aqui segundo o seu sinal: também segundo quantos traceroutes usam cada uma.</p>
+        </figure>
+
+        <figure class="card-section">
+          <div class="card-head"><span class="ti ti-chart-line" aria-hidden="true"></span><h3 class="section-header">Estatísticas da malha</h3></div>
+          <img
+            src="../../shots/en-stats.webp" width="1600" height="900" loading="lazy"
+            alt="A página de estatísticas: totais de nós, pacotes, observações e gateways, gráficos de pacotes e nós por dia, os principais emissores de texto e os routers mais altos."
+          />
+          <p>Dia a dia, a partir de instantâneos diários que sobrevivem aos pacotes de que saíram.</p>
+        </figure>
+
+        <figure class="card-section">
+          <div class="card-head"><span class="ti ti-id" aria-hidden="true"></span><h3 class="section-header">Nós da rede</h3></div>
+          <img
+            src="../../shots/en-nodes.webp" width="1600" height="900" loading="lazy"
+            alt="A lista de nós: uma tabela com o seu hardware, função, posição, canal e a última vez que foram ouvidos, com filtros por cima."
+          />
+          <p>Filtrados, ordenados e paginados pelo servidor, para que milhares de nós continuem a ser rápidos.</p>
+        </figure>
+
+        <figure class="card-section">
+          <div class="card-head"><span class="ti ti-palette" aria-hidden="true"></span><h3 class="section-header">Estilo técnico</h3></div>
+          <img
+            src="../../shots/en-nodes-technical.webp" width="1600" height="900" loading="lazy"
+            alt="A mesma lista de nós no estilo técnico, em escuro: uma tabela mais densa, com cantos retos, números em monoespaçada e o nome curto de cada nó numa etiqueta da sua cor."
+          />
+          <p>A mesma lista no estilo técnico, em escuro: mais densa, reta e com cada nó na sua cor.</p>
+        </figure>
+
+        <figure class="card-section">
+          <div class="card-head"><span class="ti ti-link" aria-hidden="true"></span><h3 class="section-header">Referência da API</h3></div>
+          <img
+            src="../../shots/en-api.webp" width="1600" height="900" loading="lazy"
+            alt="A referência da API: as suas convenções, com os endpoints agrupados ao lado."
+          />
+          <p>Em <code>/api/docs</code> de cada Meshview, gerada a partir do código que responde.</p>
+        </figure>
+      </section>
+
+      <section id="running">
+        <div class="data-heading">
+          <h2>Executar</h2>
+          <p>Um contentor ou um binário, um ficheiro de configuração e um broker para ler.</p>
+        </div>
+
+        <div class="mesh-columns is-pairs">
+          <div class="card-section">
+            <div class="card-head"><span class="ti ti-download" aria-hidden="true"></span><h3 class="section-header">Contentor</h3></div>
+            <pre><code>podman run -d --name meshview \
+  -p 8081:8081 \
+  -v meshview-data:/data \
+  -v ./config.toml:/etc/meshview/config.toml:ro \
+  ghcr.io/meshview/meshview:latest</code></pre>
+            <p>A base de dados vive em <code>/data</code>, e a configuração, só de leitura, em <code>/etc/meshview</code>. <code>latest</code> é a última versão publicada, e cada versão tem a sua própria etiqueta, para <code>amd64</code> e <code>arm64</code>.</p>
+            <p>Gosta de arriscar? <code>master</code> é reconstruída a cada alteração: o de amanhã hoje mesmo, com falhas garantidas, sem custo adicional e sem promessas sobre a sua base de dados.</p>
+          </div>
+
+          <div class="card-section">
+            <div class="card-head"><span class="ti ti-broadcast" aria-hidden="true"></span><h3 class="section-header">Configuração</h3></div>
+            <pre><code>[mqtt]
+server = "mqtt.example.org"
+topics = ["msh/EU_868/#"]
+
+[site]
+title = "A nossa malha"</code></pre>
+            <p>Em TOML, e qualquer chave pode vir também do ambiente, como <code>MESHVIEW_MQTT__SERVER</code>. Ver a <a href="https://github.com/meshview/meshview/blob/master/docs/configuration.md">referência de configuração</a> e o <a href="https://github.com/meshview/meshview/blob/master/docs/deployment.md">guia de implementação</a>.</p>
+          </div>
+
+          <div class="card-section">
+            <div class="card-head"><span class="ti ti-router" aria-hidden="true"></span><h3 class="section-header">Binário</h3></div>
+            <pre><code>tar -xzf meshview-*-amd64.tar.gz
+./meshview --config config.toml</code></pre>
+            <p>Para Linux, a partir da <a href="https://github.com/meshview/meshview/releases/latest">última versão</a>, para <code>amd64</code> e <code>arm64</code>. Não precisa de mais nada instalado, e serve a web na porta 8081.</p>
+          </div>
+
+          <div class="card-section" id="python">
+            <div class="card-head"><span class="ti ti-arrow-bar-to-down" aria-hidden="true"></span><h3 class="section-header">Para quem vem da versão em Python</h3></div>
+            <p>O Meshview nasceu como um projeto em Python, que continua no <a href="https://github.com/pablorevilla-meshtastic/meshview">seu repositório original</a>. O Meshview Rust dá continuidade à sua versão 4.0: a base de dados, com todos os seus pacotes e nós, a configuração e a API, cujos endereços antigos redirecionam para os novos.</p>
+            <p>Basta pará-la, fazer uma cópia da base de dados, converter o seu <code>config.ini</code> com <code>scripts/convert-config.py</code> e arrancar o Meshview <strong>1.0.0</strong> sobre a mesma base de dados. Essa versão é a porta de entrada, antes de passar a qualquer posterior, e a única com caminho de volta. O <a href="https://github.com/meshview/meshview/blob/master/docs/migrating-from-python.md">guia de migração</a> tem os detalhes.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="mesh-footer">
+      <div class="mesh-footer-inner">
+        <p>Feito com <span class="heart" aria-label="amor">♥</span> na Galiza, Espanha, <span class="together">Europa <img class="flag" src="../../flags/eu.svg" width="21" height="14" alt=""></span> <span class="together">por Óscar García Amor</span></p>
+        <a href="https://github.com/meshview/meshview"><span class="ti ti-brand-github" aria-hidden="true"></span> Meshview no GitHub</a>
+      </div>
+    </footer>
+  </body>
+</html>

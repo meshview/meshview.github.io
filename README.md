@@ -54,8 +54,9 @@ two under `core/`, `/core/` itself, `shots/en-dashboard.webp` and
 `shots/core-en-dashboard.webp` have to stay: released versions and the projects'
 READMEs link to them.
 
-The screenshots in `shots/` are WebP, 1600×900, light and in the language of
-their page; the `nodes-technical` ones, dark and in the technical style. Those of
+The screenshots in `shots/` are WebP, 1600×900, light and in English or Spanish:
+the Galician pages show the Spanish ones and the Portuguese the English, until
+they have their own (the last field of `LANGUAGES`); the `nodes-technical` ones, dark and in the technical style. Those of
 Meshview are from O Zulo's mesh, with the green accent; those of Meshview Core,
 `core-*`, from its MeshCore instance, with tile, its default. None shows what
 anybody writes in the chat. Those of Meshview Planet, `planet-*`, have real nodes,

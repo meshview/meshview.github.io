@@ -25,6 +25,8 @@ SITE = "https://meshview.github.io/"
 LANGUAGES = {
     "en": ("English", "", "en_GB", "en"),
     "es": ("Español", "es/", "es_ES", "es"),
+    "gl": ("Galego", "gl/", "gl_ES", "es"),
+    "pt": ("Português", "pt/", "pt_PT", "en"),
 }
 
 # template: the page's folder.
