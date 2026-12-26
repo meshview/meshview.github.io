@@ -1,0 +1,287 @@
+<!doctype html>
+<!--
+  SPDX-License-Identifier: AGPL-3.0-or-later
+  Copyright (C) 2026 Óscar García Amor <ogarcia@connectical.com>
+
+  The page of Meshview Core, the one for MeshCore, made of the interface's own
+  pieces. It says less than the documentation, links to where the rest is, and
+  shows the screens. The Spanish one is ../es/core/index.html, and the two say
+  the same. It wears the interface's tile, as its screenshots do.
+-->
+<html lang="en" data-accent="tile">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meshview Core — real-time monitoring for MeshCore mesh networks</title>
+
+    <meta name="description" content="Meshview Core reads a MeshCore mesh network from what its observers publish to MQTT and shows it live: a map of its nodes and links, the packets they send, how each one spread, its public channels and statistics about all of it. One static binary, written in Rust." />
+    <link rel="canonical" href="https://meshview.github.io/core/" />
+    <link rel="alternate" hreflang="en" href="https://meshview.github.io/core/" />
+    <link rel="alternate" hreflang="es" href="https://meshview.github.io/es/core/" />
+    <link rel="alternate" hreflang="x-default" href="https://meshview.github.io/core/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Meshview Core" />
+    <meta property="og:title" content="Meshview Core — real-time monitoring for MeshCore mesh networks" />
+    <meta property="og:description" content="A live map of a MeshCore mesh, its nodes, radio links, packets, traces, chat and statistics, from MQTT. One static binary, written in Rust." />
+    <meta property="og:url" content="https://meshview.github.io/core/" />
+    <meta property="og:image" content="https://meshview.github.io/core/og.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Meshview Core's mark, four nodes of a mesh, beside its name and one line: real-time monitoring for MeshCore mesh networks" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="../favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#2c1b14" media="(prefers-color-scheme: dark)" />
+
+    <link rel="preload" href="../fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../meshview.css" />
+  </head>
+
+  <body>
+    <header class="mesh-header">
+      <div class="mesh-header-inner">
+        <a class="mesh-brand" href="../">
+          <svg class="mesh-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7.81 21.77L9.56 17.7M17.38 15.08L22.01 17.72M10.41 24.68L21.59 21.32M17.63 9.4L20.82 7.93"/><circle cx="6" cy="26" r="3"/><circle cx="12" cy="12" r="4.6" fill="currentColor"/><circle cx="26" cy="20" r="3"/><circle cx="25" cy="6" r="3"/></svg>
+          Meshview
+        </a>
+        <nav class="mesh-nav" aria-label="Sections">
+          <a href="../meshview/">Meshtastic</a>
+          <a href="../core/" aria-current="page">MeshCore</a>
+          <a class="wide" href="#features">Features</a>
+          <a class="wide" href="#screens">Screens</a>
+          <a class="wide" href="#running">Run it</a>
+          <a class="wide" href="https://github.com/meshview/core/tree/master/docs">Docs<span class="mesh-nav-external" aria-hidden="true">↗</span></a>
+          <a class="wide" href="https://github.com/meshview/core">GitHub<span class="mesh-nav-external" aria-hidden="true">↗</span></a>
+        </nav>
+        <button type="button" class="mesh-lang" popovertarget="languages" aria-label="Language: English"><span class="ti ti-language" aria-hidden="true"></span><span class="name">English</span><span class="code" aria-hidden="true">EN</span><span class="ti ti-chevron-down" aria-hidden="true"></span></button>
+        <div id="languages" class="mesh-lang-menu" popover>
+          <a href="../core/" hreflang="en" lang="en" aria-current="true">English</a>
+          <a href="../es/core/" hreflang="es" lang="es">Español</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="mesh-content">
+      <section class="mesh-hero">
+        <h1>Your MeshCore mesh, <span>live</span>.</h1>
+        <p class="lead">
+          Meshview Core reads a MeshCore mesh network from the observers that publish it to an MQTT broker, and shows it as it happens: a map of its nodes and the links between them, the packets they send and how each one spread, its public channels, and statistics about all of it.
+        </p>
+        <p class="note">
+          One static binary with the whole web inside, under the GNU AGPL, version 3 or later. It already runs a public mesh.
+        </p>
+        <div class="mesh-actions">
+          <a class="mesh-button is-primary" href="#running">Run it</a>
+          <a class="mesh-button" href="https://github.com/meshview/core/releases/latest"><span class="ti ti-download" aria-hidden="true"></span> Latest release</a>
+          <a class="mesh-button" href="https://github.com/meshview/core"><span class="ti ti-brand-github" aria-hidden="true"></span> Source on GitHub</a>
+        </div>
+      </section>
+
+      <section id="features">
+        <div class="mesh-features">
+          <div class="mesh-feature">
+            <span class="mesh-feature-icon" aria-hidden="true"><span class="ti ti-map-2"></span></span>
+            <h3>Live map</h3>
+            <p>Every node with a position, coloured by type, the links between them, and each packet travelling along its path as it is heard. With a kiosk mode for a screen on a wall.</p>
+          </div>
+          <div class="mesh-feature">
+            <span class="mesh-feature-icon" aria-hidden="true"><span class="ti ti-route"></span></span>
+            <h3>How a packet spread</h3>
+            <p>Who heard each packet, with what signal and through which hops, as a tree and on the map. And each trace whole, with the signal of every step.</p>
+          </div>
+          <div class="mesh-feature">
+            <span class="mesh-feature-icon" aria-hidden="true"><span class="ti ti-id"></span></span>
+            <h3>A page per node</h3>
+            <p>Its adverts and its contact as a QR code, how far it should reach, checks that point out what its owner can fix and, for an observer, its battery, noise and airtime.</p>
+          </div>
+          <div class="mesh-feature">
+            <span class="mesh-feature-icon" aria-hidden="true"><span class="ti ti-antenna"></span></span>
+            <h3>The radio</h3>
+            <p>The neighbours of each node, from the paths that show it, and who hears its adverts, how far and how well.</p>
+          </div>
+          <div class="mesh-feature">
+            <span class="mesh-feature-icon" aria-hidden="true"><span class="ti ti-affiliate"></span></span>
+            <h3>Mesh graph and top nodes</h3>
+            <p>The links of the whole mesh, one way or both, the nodes that relay the most and those whose adverts reach furthest.</p>
+          </div>
+          <div class="mesh-feature">
+            <span class="mesh-feature-icon" aria-hidden="true"><span class="ti ti-chart-line"></span></span>
+            <h3>Chat and statistics</h3>
+            <p>Public, the channels you configure and the hashtag channels it finds, searched on the server, and what the mesh carries, hour by hour and day by day.</p>
+          </div>
+          <div class="mesh-feature">
+            <span class="mesh-feature-icon" aria-hidden="true"><span class="ti ti-broadcast"></span></span>
+            <h3>Only what can be checked</h3>
+            <p>Packets are read as the firmware reads them. A node comes only from an advert whose signature holds, and a hop gets a name only when no other known node fits it.</p>
+          </div>
+          <div class="mesh-feature">
+            <span class="mesh-feature-icon" aria-hidden="true"><span class="ti ti-router"></span></span>
+            <h3>From MQTT to your database</h3>
+            <p>MQTT 5 or 3.1.1, over TCP or a WebSocket, plain or over TLS, into SQLite or PostgreSQL. In one process, or one that writes and many that serve.</p>
+          </div>
+          <div class="mesh-feature">
+            <span class="mesh-feature-icon" aria-hidden="true"><span class="ti ti-link"></span></span>
+            <h3>An API</h3>
+            <p>Versioned, and documented by the server itself in an interactive reference, in English and Spanish.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="screens">
+        <div class="data-heading">
+          <h2>Screens</h2>
+          <p>The mesh of Galicia and its surroundings, as Meshview Core shows it.</p>
+        </div>
+
+        <figure class="card-section">
+          <div class="card-head"><span class="ti ti-map-2" aria-hidden="true"></span><h3 class="section-header">Mesh overview</h3></div>
+          <img
+            src="../shots/core-en-dashboard.webp" width="1600" height="900"
+            alt="The home page: a list of nodes to search beside a map of Galicia covered with nodes and the links between them, and the live traffic under it."
+          />
+          <p>The nodes, the links between them over the last hours, and every packet as it is heard.</p>
+        </figure>
+
+        <figure class="card-section">
+          <div class="card-head"><span class="ti ti-route" aria-hidden="true"></span><h3 class="section-header">How a packet spread</h3></div>
+          <img
+            src="../shots/core-en-packet.webp" width="1600" height="900" loading="lazy"
+            alt="A packet's page: a map with the path it followed from node to node across Galicia and, under it, a tree that branches from hop to hop to the observers that heard it."
+          />
+          <p>From where it started, a branch for each way the observers heard it along, on the map and as a tree.</p>
+        </figure>
+
+        <figure class="card-section">
+          <div class="card-head"><span class="ti ti-id" aria-hidden="true"></span><h3 class="section-header">Node</h3></div>
+          <img
+            src="../shots/core-en-node.webp" width="1600" height="900" loading="lazy"
+            alt="A repeater's page: its identity, type, location and activity, and a map with its predicted coverage drawn around it."
+          />
+          <p>Who it is, where it is, how often it announces itself, and how far it should reach.</p>
+        </figure>
+
+        <figure class="card-section">
+          <div class="card-head"><span class="ti ti-antenna" aria-hidden="true"></span><h3 class="section-header">Radio</h3></div>
+          <img
+            src="../shots/core-en-radio.webp" width="1600" height="900" loading="lazy"
+            alt="A node's radio page: a map with lines from the node to its neighbours all over Galicia."
+          />
+          <p>Its neighbours, both ways or one, from the paths of the packets that went through it.</p>
+        </figure>
+
+        <figure class="card-section">
+          <div class="card-head"><span class="ti ti-route" aria-hidden="true"></span><h3 class="section-header">Trace</h3></div>
+          <img
+            src="../shots/core-en-trace.webp" width="1600" height="900" loading="lazy"
+            alt="A trace drawn as a graph: arrows from node to node along the route, each with its signal in decibels."
+          />
+          <p>The whole route, there and back, with the signal of each step.</p>
+        </figure>
+
+        <figure class="card-section">
+          <div class="card-head"><span class="ti ti-affiliate" aria-hidden="true"></span><h3 class="section-header">Mesh graph</h3></div>
+          <img
+            src="../shots/core-en-graph.webp" width="1600" height="900" loading="lazy"
+            alt="The mesh graph with a repeater picked: its links to its neighbours stand out from the rest of the mesh, which fades."
+          />
+          <p>Every link of the last hours. Picking a node brings out its own.</p>
+        </figure>
+
+        <figure class="card-section">
+          <div class="card-head"><span class="ti ti-chart-line" aria-hidden="true"></span><h3 class="section-header">Mesh statistics</h3></div>
+          <img
+            src="../shots/core-en-stats.webp" width="1600" height="900" loading="lazy"
+            alt="The statistics page: totals of nodes, packets, times heard and observers, and charts of packets and nodes per day, packet types and routes."
+          />
+          <p>Day by day, from daily snapshots that outlive the packets they were counted from.</p>
+        </figure>
+
+        <figure class="card-section">
+          <div class="card-head"><span class="ti ti-id" aria-hidden="true"></span><h3 class="section-header">Network nodes</h3></div>
+          <img
+            src="../shots/core-en-nodes.webp" width="1600" height="900" loading="lazy"
+            alt="The node list: a table of nodes with their type, position, when they were last seen and their key, with filters above it."
+          />
+          <p>Filtered, sorted and paged by the server, so thousands of nodes stay quick.</p>
+        </figure>
+
+        <figure class="card-section">
+          <div class="card-head"><span class="ti ti-palette" aria-hidden="true"></span><h3 class="section-header">Technical style</h3></div>
+          <img
+            src="../shots/core-en-nodes-technical.webp" width="1600" height="900" loading="lazy"
+            alt="The same node list in the technical style, dark: a denser table with square corners and figures in monospace."
+          />
+          <p>The same list in the technical style, dark: denser and square.</p>
+        </figure>
+
+        <figure class="card-section">
+          <div class="card-head"><span class="ti ti-link" aria-hidden="true"></span><h3 class="section-header">API reference</h3></div>
+          <img
+            src="../shots/core-en-api.webp" width="1600" height="900" loading="lazy"
+            alt="The API reference: the conventions of the API, with the endpoints listed by group beside them."
+          />
+          <p>At <code>/api/docs</code> on every Meshview Core, built from the code that answers.</p>
+        </figure>
+      </section>
+
+      <section id="running">
+        <div class="data-heading">
+          <h2>Run it</h2>
+          <p>A container or a binary, a configuration file, and a broker to read.</p>
+        </div>
+
+        <div class="mesh-columns is-pairs">
+          <div class="card-section">
+            <div class="card-head"><span class="ti ti-download" aria-hidden="true"></span><h3 class="section-header">Container</h3></div>
+            <pre><code>podman run -d --name meshview-core \
+  -p 8082:8082 \
+  -v meshview-core-data:/data \
+  -v ./config.toml:/etc/meshview-core/config.toml:ro \
+  ghcr.io/meshview/core:latest</code></pre>
+            <p>The database lives in <code>/data</code>, and the configuration, read only, in <code>/etc/meshview-core</code>. <code>latest</code> is the newest release, and every version has a tag of its own, for <code>amd64</code> and <code>arm64</code>.</p>
+            <p>Feeling brave? <code>master</code> is rebuilt on every change: tomorrow's features today, with bugs guaranteed, no extra charge, and no promise about your database.</p>
+          </div>
+
+          <div class="card-section">
+            <div class="card-head"><span class="ti ti-broadcast" aria-hidden="true"></span><h3 class="section-header">Configuration</h3></div>
+            <pre><code>[mqtt]
+server = "mqtt.example.org"
+topics = ["meshcore/#"]
+
+[site]
+title = "Our mesh"</code></pre>
+            <p>TOML, and any key can also come from the environment, as <code>MESHVIEW_CORE_MQTT__SERVER</code>. See the <a href="https://github.com/meshview/core/blob/master/docs/configuration.md">configuration reference</a> and the <a href="https://github.com/meshview/core/blob/master/docs/deployment.md">deployment guide</a>.</p>
+          </div>
+
+          <div class="card-section">
+            <div class="card-head"><span class="ti ti-router" aria-hidden="true"></span><h3 class="section-header">Binary</h3></div>
+            <pre><code>tar -xzf meshview-core-*-amd64.tar.gz
+./meshview-core --config config.toml</code></pre>
+            <p>For Linux, from the <a href="https://github.com/meshview/core/releases/latest">latest release</a>, for <code>amd64</code> and <code>arm64</code>. It needs nothing installed beside it, and serves on port 8082.</p>
+          </div>
+
+          <div class="card-section">
+            <div class="card-head"><span class="ti ti-antenna" aria-hidden="true"></span><h3 class="section-header">Observers</h3></div>
+            <p>Meshview Core hears the mesh through its observers: nodes that publish every packet they receive to an MQTT broker. All it takes from them is their key and each packet as it was on the air, whatever software they run.</p>
+            <p>Your own observer will do, or the broker of a community that already gathers several. <a href="https://github.com/meshview/core/blob/master/docs/ingestion.md">What they have to publish</a> is in the documentation.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="mesh-footer">
+      <div class="mesh-footer-inner">
+        <p>Made with <span class="heart" aria-label="love">♥</span> in Galicia, Spain, <span class="together">Europe <img class="flag" src="../flags/eu.svg" width="21" height="14" alt=""></span> <span class="together">by Óscar García Amor</span></p>
+        <a href="https://github.com/meshview/core"><span class="ti ti-brand-github" aria-hidden="true"></span> Meshview Core on GitHub</a>
+      </div>
+    </footer>
+  </body>
+</html>
