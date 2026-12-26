@@ -3,23 +3,43 @@
 The website of [Meshview](https://github.com/meshview), served at
 <https://meshview.github.io>.
 
-Plain HTML and one stylesheet, `meshview.css`, with nothing to build: GitHub
-Pages serves this repository's `master` branch as it stands, and `.nojekyll`
-keeps Jekyll from processing it. It is made of Meshview's own pieces, its
-header bar, cards and colours, with the same Inter typeface (`fonts/`, SIL Open
-Font License) and Tabler icons (`icons/`, MIT) the interface carries. The flags
-in the footer are SVG in `flags/`, as emoji flags do not show on Windows.
+Plain HTML and one stylesheet, `meshview.css`. GitHub Pages serves this
+repository's `master` branch as it stands, and `.nojekyll` keeps Jekyll from
+processing it: the pages are written by `build.py`, below, and committed. It is
+made of Meshview's own pieces, its header bar, cards and colours, with the same
+Inter typeface (`fonts/`, SIL Open Font License) and Tabler icons (`icons/`,
+MIT) the interface carries. The flags in the footer are SVG in `flags/`, as
+emoji flags do not show on Windows.
 
-| Page | English | Spanish |
+| Page | English | Template |
 |---|---|---|
-| The way in, to every project | `index.html` | `es/index.html` |
-| Meshview Rust, for Meshtastic | `meshview/index.html` | `es/meshview/index.html` |
-| Meshview Core, for MeshCore | `core/index.html` | `es/core/index.html` |
-| Meshview Planet, the map of many instances | `planet/index.html` | `es/planet/index.html` |
+| The way in, to every project | `index.html` | `templates/index.html` |
+| Meshview Rust, for Meshtastic | `meshview/index.html` | `templates/meshview.html` |
+| Meshview Core, for MeshCore | `core/index.html` | `templates/core.html` |
+| Meshview Planet, the map of many instances | `planet/index.html` | `templates/planet.html` |
 
-A page says the same in every language, and a change to one goes to the others.
-A new language is a folder of its own, as `es/`, a line in every page's list of
-languages and in its `alternate` links.
+The other languages are the same under their folder: `es/meshview/index.html`.
+
+The pages are not edited by hand. Each has one template in `templates/`, the
+English page with its texts marked, and each other language a catalog,
+`lang/<code>.json`, from the English text to its translation. After changing any
+of them:
+
+```sh
+python3 build.py
+```
+
+writes every page, with nothing but Python's standard library, and prints the
+texts a catalog lacks, as JSON to fill in, and those no template asks for any
+more. `--check` only tells whether the pages are up to date. A new language is a
+line in `LANGUAGES`, in `build.py`, and its catalog.
+
+The addresses without a language, `/`, `/meshview/`, `/core/` and `/planet/`, are
+the English pages and everybody's way in: they take the visitor to the first
+language their browser asks for that there is, or to the one they chose in the
+menu, which is remembered. With `?lang=<code>`, as a program may link here, they
+go to that one. An address with a language stays in it, and without JavaScript
+each is just its page (`templates/language.js`).
 
 Each project wears one of the interface's accents, with `data-accent` on
 `<html>` or on its card: green for Meshview, tile for Meshview Core, and blue,

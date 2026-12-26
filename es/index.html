@@ -3,15 +3,32 @@
   SPDX-License-Identifier: AGPL-3.0-or-later
   Copyright (C) 2026 Óscar García Amor <ogarcia@connectical.com>
 
-  La entrada a todos los proyectos de Meshview: el de Meshtastic, que tiene su
-  página en meshview/, el de MeshCore, en core/, y lo que los acompaña, como
-  Meshview Planet, en planet/. La inglesa es ../index.html, y las dos dicen lo
-  mismo.
+  Written by build.py from templates/index.html: change that one.
 -->
 <html lang="es">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      (() => {
+        const folders = {"en": "", "es": "es/"}, here = "es", root = "../", page = "";
+        const recall = () => { try { return localStorage.getItem("meshview-lang"); } catch { return null; } };
+        const remember = code => { try { localStorage.setItem("meshview-lang", code); } catch { /* not kept */ } };
+        const known = code => Object.hasOwn(folders, code ?? "") ? code : null;
+        const base = code => known(code?.toLowerCase().split(/[-_]/)[0]);
+        const asked = base(new URLSearchParams(location.search).get("lang"));
+        if (asked) remember(asked);
+        const wanted = asked || (here === "en"
+          ? known(recall()) || (navigator.languages || []).map(base).find(Boolean) || "en"
+          : here);
+        if (wanted !== here) location.replace(root + folders[wanted] + page + (wanted === "en" ? "?lang=en" : "") + location.hash);
+        else if (asked) history.replaceState(null, "", location.pathname + location.hash);
+        addEventListener("click", event => {
+          const link = event.target.closest?.(".mesh-lang-menu a");
+          if (link) remember(link.hreflang);
+        });
+      })();
+    </script>
     <title>Meshview — mira tu malla, en directo</title>
 
     <meta name="description" content="Meshview escucha una red mallada LoRa, Meshtastic o MeshCore, a través de MQTT y la muestra en directo: sus nodos en un mapa, los paquetes que envían y los caminos que siguen. Software libre, escrito en Rust." />
@@ -59,7 +76,7 @@
         </nav>
         <button type="button" class="mesh-lang" popovertarget="languages" aria-label="Idioma: Español"><span class="ti ti-language" aria-hidden="true"></span><span class="name">Español</span><span class="code" aria-hidden="true">ES</span><span class="ti ti-chevron-down" aria-hidden="true"></span></button>
         <div id="languages" class="mesh-lang-menu" popover>
-          <a href="../" hreflang="en" lang="en">English</a>
+          <a href="../?lang=en" hreflang="en" lang="en">English</a>
           <a href="../es/" hreflang="es" lang="es" aria-current="true">Español</a>
         </div>
       </div>
@@ -76,22 +93,22 @@
       <section class="mesh-projects">
         <article class="card-section mesh-project" data-accent="green">
           <div class="card-head"><svg class="mesh-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7.81 21.77L9.56 17.7M17.38 15.08L22.01 17.72M10.41 24.68L21.59 21.32M17.63 9.4L20.82 7.93"/><circle cx="6" cy="26" r="3"/><circle cx="12" cy="12" r="4.6" fill="currentColor"/><circle cx="26" cy="20" r="3"/><circle cx="25" cy="6" r="3"/></svg><h2 class="section-header">Meshview Rust</h2><span class="mesh-badge">Meshtastic</span></div>
-          <a class="mesh-project-shot" href="meshview/" tabindex="-1" aria-hidden="true"><img
+          <a class="mesh-project-shot" href="../es/meshview/" tabindex="-1" aria-hidden="true"><img
             src="../shots/es-dashboard.webp" width="1600" height="900" alt="La portada de Meshview: una lista de nodos junto a un mapa del norte de la península ibérica salpicado de nodos, con el tráfico en directo debajo." /></a>
           <p>Mapa, radio, traceroutes, chat y estadísticas de una malla Meshtastic, a partir de lo que publican sus gateways.</p>
           <div class="mesh-actions">
-            <a class="mesh-button is-primary" href="meshview/">Ver Meshview Rust</a>
+            <a class="mesh-button is-primary" href="../es/meshview/">Ver Meshview Rust</a>
             <a class="mesh-button" href="https://github.com/meshview/meshview/releases/latest"><span class="ti ti-download" aria-hidden="true"></span> Última versión</a>
           </div>
         </article>
 
         <article id="core" class="card-section mesh-project" data-accent="tile">
           <div class="card-head"><svg class="mesh-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7.81 21.77L9.56 17.7M17.38 15.08L22.01 17.72M10.41 24.68L21.59 21.32M17.63 9.4L20.82 7.93"/><circle cx="6" cy="26" r="3"/><circle cx="12" cy="12" r="4.6" fill="currentColor"/><circle cx="26" cy="20" r="3"/><circle cx="25" cy="6" r="3"/></svg><h2 class="section-header">Meshview Core</h2><span class="mesh-badge">MeshCore</span></div>
-          <a class="mesh-project-shot" href="core/" tabindex="-1" aria-hidden="true"><img
+          <a class="mesh-project-shot" href="../es/core/" tabindex="-1" aria-hidden="true"><img
             src="../shots/core-es-dashboard.webp" width="1600" height="900" alt="La página de inicio de Meshview Core: una lista de nodos junto a un mapa de Galicia cubierto de nodos y enlaces, con el tráfico en directo debajo." /></a>
           <p>Lo mismo para una malla MeshCore, a partir de lo que publican sus observadores: sus nodos y enlaces, cómo se propagó cada paquete, sus canales públicos y estadísticas.</p>
           <div class="mesh-actions">
-            <a class="mesh-button is-primary" href="core/">Ver Meshview Core</a>
+            <a class="mesh-button is-primary" href="../es/core/">Ver Meshview Core</a>
             <a class="mesh-button" href="https://github.com/meshview/core/releases/latest"><span class="ti ti-download" aria-hidden="true"></span> Última versión</a>
           </div>
         </article>
@@ -145,7 +162,7 @@
           <div class="card-section">
             <div class="card-head"><span class="ti ti-map-2" aria-hidden="true"></span><h3 class="section-header">Meshview Planet</h3><span class="mesh-badge">Las dos redes</span></div>
             <p>Un mapa del mundo con los nodos de todos los Meshview que se apunten, de las dos redes.</p>
-            <p><a href="planet/">Ver Meshview Planet</a> · <a href="https://github.com/meshview/planet/releases/latest">Última versión</a> · <a href="https://github.com/meshview/planet">GitHub</a></p>
+            <p><a href="../es/planet/">Ver Meshview Planet</a> · <a href="https://github.com/meshview/planet/releases/latest">Última versión</a> · <a href="https://github.com/meshview/planet">GitHub</a></p>
           </div>
           <div class="card-section">
             <div class="card-head"><span class="ti ti-antenna" aria-hidden="true"></span><h3 class="section-header">longley-rice</h3><span class="mesh-badge">Crate de Rust</span></div>

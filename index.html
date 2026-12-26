@@ -3,15 +3,32 @@
   SPDX-License-Identifier: AGPL-3.0-or-later
   Copyright (C) 2026 Óscar García Amor <ogarcia@connectical.com>
 
-  The way in to every Meshview project: the one for Meshtastic, which has its page
-  in meshview/, the one for MeshCore, in core/, and what goes with them, such as
-  Meshview Planet, in planet/. The Spanish one is es/index.html, and the two say
-  the same.
+  Written by build.py from templates/index.html: change that one.
 -->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      (() => {
+        const folders = {"en": "", "es": "es/"}, here = "en", root = "./", page = "";
+        const recall = () => { try { return localStorage.getItem("meshview-lang"); } catch { return null; } };
+        const remember = code => { try { localStorage.setItem("meshview-lang", code); } catch { /* not kept */ } };
+        const known = code => Object.hasOwn(folders, code ?? "") ? code : null;
+        const base = code => known(code?.toLowerCase().split(/[-_]/)[0]);
+        const asked = base(new URLSearchParams(location.search).get("lang"));
+        if (asked) remember(asked);
+        const wanted = asked || (here === "en"
+          ? known(recall()) || (navigator.languages || []).map(base).find(Boolean) || "en"
+          : here);
+        if (wanted !== here) location.replace(root + folders[wanted] + page + (wanted === "en" ? "?lang=en" : "") + location.hash);
+        else if (asked) history.replaceState(null, "", location.pathname + location.hash);
+        addEventListener("click", event => {
+          const link = event.target.closest?.(".mesh-lang-menu a");
+          if (link) remember(link.hreflang);
+        });
+      })();
+    </script>
     <title>Meshview — see your mesh, live</title>
 
     <meta name="description" content="Meshview listens to a LoRa mesh network, Meshtastic or MeshCore, over MQTT and shows it live: its nodes on a map, the packets they send and the paths those packets take. Free software, written in Rust." />
@@ -34,15 +51,15 @@
     <meta property="og:locale:alternate" content="es_ES" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="favicon.ico" sizes="any" />
-    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="./favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
 
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#162032" media="(prefers-color-scheme: dark)" />
 
-    <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="meshview.css" />
+    <link rel="preload" href="./fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./meshview.css" />
   </head>
 
   <body>
@@ -53,14 +70,14 @@
           Meshview
         </a>
         <nav class="mesh-nav" aria-label="Sections">
-          <a href="meshview/">Meshtastic</a>
-          <a href="core/">MeshCore</a>
+          <a href="./meshview/">Meshtastic</a>
+          <a href="./core/">MeshCore</a>
           <a class="wide" href="https://github.com/meshview">GitHub<span class="mesh-nav-external" aria-hidden="true">↗</span></a>
         </nav>
         <button type="button" class="mesh-lang" popovertarget="languages" aria-label="Language: English"><span class="ti ti-language" aria-hidden="true"></span><span class="name">English</span><span class="code" aria-hidden="true">EN</span><span class="ti ti-chevron-down" aria-hidden="true"></span></button>
         <div id="languages" class="mesh-lang-menu" popover>
-          <a href="./" hreflang="en" lang="en" aria-current="true">English</a>
-          <a href="es/" hreflang="es" lang="es">Español</a>
+          <a href="./?lang=en" hreflang="en" lang="en" aria-current="true">English</a>
+          <a href="./es/" hreflang="es" lang="es">Español</a>
         </div>
       </div>
     </header>
@@ -76,22 +93,22 @@
       <section class="mesh-projects">
         <article class="card-section mesh-project" data-accent="green">
           <div class="card-head"><svg class="mesh-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7.81 21.77L9.56 17.7M17.38 15.08L22.01 17.72M10.41 24.68L21.59 21.32M17.63 9.4L20.82 7.93"/><circle cx="6" cy="26" r="3"/><circle cx="12" cy="12" r="4.6" fill="currentColor"/><circle cx="26" cy="20" r="3"/><circle cx="25" cy="6" r="3"/></svg><h2 class="section-header">Meshview Rust</h2><span class="mesh-badge">Meshtastic</span></div>
-          <a class="mesh-project-shot" href="meshview/" tabindex="-1" aria-hidden="true"><img
-            src="shots/en-dashboard.webp" width="1600" height="900" alt="Meshview's home page: a list of nodes beside a map of the north of the Iberian peninsula dotted with nodes, with the live traffic under it." /></a>
+          <a class="mesh-project-shot" href="./meshview/" tabindex="-1" aria-hidden="true"><img
+            src="./shots/en-dashboard.webp" width="1600" height="900" alt="Meshview's home page: a list of nodes beside a map of the north of the Iberian peninsula dotted with nodes, with the live traffic under it." /></a>
           <p>Map, radio, traceroutes, chat and statistics of a Meshtastic mesh, from what its gateways publish.</p>
           <div class="mesh-actions">
-            <a class="mesh-button is-primary" href="meshview/">See Meshview Rust</a>
+            <a class="mesh-button is-primary" href="./meshview/">See Meshview Rust</a>
             <a class="mesh-button" href="https://github.com/meshview/meshview/releases/latest"><span class="ti ti-download" aria-hidden="true"></span> Latest release</a>
           </div>
         </article>
 
         <article id="core" class="card-section mesh-project" data-accent="tile">
           <div class="card-head"><svg class="mesh-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7.81 21.77L9.56 17.7M17.38 15.08L22.01 17.72M10.41 24.68L21.59 21.32M17.63 9.4L20.82 7.93"/><circle cx="6" cy="26" r="3"/><circle cx="12" cy="12" r="4.6" fill="currentColor"/><circle cx="26" cy="20" r="3"/><circle cx="25" cy="6" r="3"/></svg><h2 class="section-header">Meshview Core</h2><span class="mesh-badge">MeshCore</span></div>
-          <a class="mesh-project-shot" href="core/" tabindex="-1" aria-hidden="true"><img
-            src="shots/core-en-dashboard.webp" width="1600" height="900" alt="Meshview Core's home page: a list of nodes beside a map of Galicia covered with nodes and links, with the live traffic under it." /></a>
+          <a class="mesh-project-shot" href="./core/" tabindex="-1" aria-hidden="true"><img
+            src="./shots/core-en-dashboard.webp" width="1600" height="900" alt="Meshview Core's home page: a list of nodes beside a map of Galicia covered with nodes and links, with the live traffic under it." /></a>
           <p>The same for a MeshCore mesh, from what its observers publish: its nodes and links, how each packet spread, its public channels and statistics.</p>
           <div class="mesh-actions">
-            <a class="mesh-button is-primary" href="core/">See Meshview Core</a>
+            <a class="mesh-button is-primary" href="./core/">See Meshview Core</a>
             <a class="mesh-button" href="https://github.com/meshview/core/releases/latest"><span class="ti ti-download" aria-hidden="true"></span> Latest release</a>
           </div>
         </article>
@@ -145,7 +162,7 @@
           <div class="card-section">
             <div class="card-head"><span class="ti ti-map-2" aria-hidden="true"></span><h3 class="section-header">Meshview Planet</h3><span class="mesh-badge">Both networks</span></div>
             <p>A map of the world with the nodes of every Meshview that signs up, from both networks.</p>
-            <p><a href="planet/">See Meshview Planet</a> · <a href="https://github.com/meshview/planet/releases/latest">Latest release</a> · <a href="https://github.com/meshview/planet">GitHub</a></p>
+            <p><a href="./planet/">See Meshview Planet</a> · <a href="https://github.com/meshview/planet/releases/latest">Latest release</a> · <a href="https://github.com/meshview/planet">GitHub</a></p>
           </div>
           <div class="card-section">
             <div class="card-head"><span class="ti ti-antenna" aria-hidden="true"></span><h3 class="section-header">longley-rice</h3><span class="mesh-badge">Rust crate</span></div>
@@ -163,7 +180,7 @@
 
     <footer class="mesh-footer">
       <div class="mesh-footer-inner">
-        <p>Made with <span class="heart" aria-label="love">♥</span> in Galicia, Spain, <span class="together">Europe <img class="flag" src="flags/eu.svg" width="21" height="14" alt=""></span> <span class="together">by Óscar García Amor</span></p>
+        <p>Made with <span class="heart" aria-label="love">♥</span> in Galicia, Spain, <span class="together">Europe <img class="flag" src="./flags/eu.svg" width="21" height="14" alt=""></span> <span class="together">by Óscar García Amor</span></p>
         <a href="https://github.com/meshview"><span class="ti ti-brand-github" aria-hidden="true"></span> Meshview on GitHub</a>
       </div>
     </footer>

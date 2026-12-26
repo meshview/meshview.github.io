@@ -3,14 +3,32 @@
   SPDX-License-Identifier: AGPL-3.0-or-later
   Copyright (C) 2026 Óscar García Amor <ogarcia@connectical.com>
 
-  La página de Meshview Rust, el de Meshtastic, en español: dice lo mismo que la
-  inglesa, ../../meshview/index.html, con las capturas en español. Viste el verde
-  de la interfaz, como ellas.
+  Written by build.py from templates/meshview.html: change that one.
 -->
 <html lang="es" data-accent="green">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      (() => {
+        const folders = {"en": "", "es": "es/"}, here = "es", root = "../../", page = "meshview/";
+        const recall = () => { try { return localStorage.getItem("meshview-lang"); } catch { return null; } };
+        const remember = code => { try { localStorage.setItem("meshview-lang", code); } catch { /* not kept */ } };
+        const known = code => Object.hasOwn(folders, code ?? "") ? code : null;
+        const base = code => known(code?.toLowerCase().split(/[-_]/)[0]);
+        const asked = base(new URLSearchParams(location.search).get("lang"));
+        if (asked) remember(asked);
+        const wanted = asked || (here === "en"
+          ? known(recall()) || (navigator.languages || []).map(base).find(Boolean) || "en"
+          : here);
+        if (wanted !== here) location.replace(root + folders[wanted] + page + (wanted === "en" ? "?lang=en" : "") + location.hash);
+        else if (asked) history.replaceState(null, "", location.pathname + location.hash);
+        addEventListener("click", event => {
+          const link = event.target.closest?.(".mesh-lang-menu a");
+          if (link) remember(link.hreflang);
+        });
+      })();
+    </script>
     <title>Meshview Rust — monitorización en tiempo real de mallas Meshtastic</title>
 
     <meta name="description" content="Meshview Rust lee una malla Meshtastic desde MQTT y la muestra en directo: un mapa de sus nodos, los paquetes que envían, los caminos que siguen, quién oye a quién y estadísticas de todo ello. Un único binario estático, escrito en Rust." />
@@ -62,7 +80,7 @@
         </nav>
         <button type="button" class="mesh-lang" popovertarget="languages" aria-label="Idioma: Español"><span class="ti ti-language" aria-hidden="true"></span><span class="name">Español</span><span class="code" aria-hidden="true">ES</span><span class="ti ti-chevron-down" aria-hidden="true"></span></button>
         <div id="languages" class="mesh-lang-menu" popover>
-          <a href="../../meshview/" hreflang="en" lang="en">English</a>
+          <a href="../../meshview/?lang=en" hreflang="en" lang="en">English</a>
           <a href="../../es/meshview/" hreflang="es" lang="es" aria-current="true">Español</a>
         </div>
       </div>

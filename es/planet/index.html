@@ -3,14 +3,32 @@
   SPDX-License-Identifier: AGPL-3.0-or-later
   Copyright (C) 2026 Óscar García Amor <ogarcia@connectical.com>
 
-  La página de Meshview Planet, el mapa que reúne los nodos de muchos Meshview,
-  en español: dice lo mismo que la inglesa, ../../planet/index.html, con las
-  capturas en español. Viste el azul de la interfaz, como ellas.
+  Written by build.py from templates/planet.html: change that one.
 -->
 <html lang="es">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      (() => {
+        const folders = {"en": "", "es": "es/"}, here = "es", root = "../../", page = "planet/";
+        const recall = () => { try { return localStorage.getItem("meshview-lang"); } catch { return null; } };
+        const remember = code => { try { localStorage.setItem("meshview-lang", code); } catch { /* not kept */ } };
+        const known = code => Object.hasOwn(folders, code ?? "") ? code : null;
+        const base = code => known(code?.toLowerCase().split(/[-_]/)[0]);
+        const asked = base(new URLSearchParams(location.search).get("lang"));
+        if (asked) remember(asked);
+        const wanted = asked || (here === "en"
+          ? known(recall()) || (navigator.languages || []).map(base).find(Boolean) || "en"
+          : here);
+        if (wanted !== here) location.replace(root + folders[wanted] + page + (wanted === "en" ? "?lang=en" : "") + location.hash);
+        else if (asked) history.replaceState(null, "", location.pathname + location.hash);
+        addEventListener("click", event => {
+          const link = event.target.closest?.(".mesh-lang-menu a");
+          if (link) remember(link.hreflang);
+        });
+      })();
+    </script>
     <title>Meshview Planet — un mapa del mundo de instancias de Meshview</title>
 
     <meta name="description" content="Meshview Planet reúne los nodos de las instancias de Meshview de su lista, de Meshtastic y de MeshCore, en un solo mapa del mundo, y muestra cómo le va a cada una día a día. Un único binario estático con un fichero SQLite, escrito en Rust." />
@@ -62,7 +80,7 @@
         </nav>
         <button type="button" class="mesh-lang" popovertarget="languages" aria-label="Idioma: Español"><span class="ti ti-language" aria-hidden="true"></span><span class="name">Español</span><span class="code" aria-hidden="true">ES</span><span class="ti ti-chevron-down" aria-hidden="true"></span></button>
         <div id="languages" class="mesh-lang-menu" popover>
-          <a href="../../planet/" hreflang="en" lang="en">English</a>
+          <a href="../../planet/?lang=en" hreflang="en" lang="en">English</a>
           <a href="../../es/planet/" hreflang="es" lang="es" aria-current="true">Español</a>
         </div>
       </div>

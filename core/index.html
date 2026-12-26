@@ -3,15 +3,32 @@
   SPDX-License-Identifier: AGPL-3.0-or-later
   Copyright (C) 2026 Óscar García Amor <ogarcia@connectical.com>
 
-  The page of Meshview Core, the one for MeshCore, made of the interface's own
-  pieces. It says less than the documentation, links to where the rest is, and
-  shows the screens. The Spanish one is ../es/core/index.html, and the two say
-  the same. It wears the interface's tile, as its screenshots do.
+  Written by build.py from templates/core.html: change that one.
 -->
 <html lang="en" data-accent="tile">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      (() => {
+        const folders = {"en": "", "es": "es/"}, here = "en", root = "../", page = "core/";
+        const recall = () => { try { return localStorage.getItem("meshview-lang"); } catch { return null; } };
+        const remember = code => { try { localStorage.setItem("meshview-lang", code); } catch { /* not kept */ } };
+        const known = code => Object.hasOwn(folders, code ?? "") ? code : null;
+        const base = code => known(code?.toLowerCase().split(/[-_]/)[0]);
+        const asked = base(new URLSearchParams(location.search).get("lang"));
+        if (asked) remember(asked);
+        const wanted = asked || (here === "en"
+          ? known(recall()) || (navigator.languages || []).map(base).find(Boolean) || "en"
+          : here);
+        if (wanted !== here) location.replace(root + folders[wanted] + page + (wanted === "en" ? "?lang=en" : "") + location.hash);
+        else if (asked) history.replaceState(null, "", location.pathname + location.hash);
+        addEventListener("click", event => {
+          const link = event.target.closest?.(".mesh-lang-menu a");
+          if (link) remember(link.hreflang);
+        });
+      })();
+    </script>
     <title>Meshview Core — real-time monitoring for MeshCore mesh networks</title>
 
     <meta name="description" content="Meshview Core reads a MeshCore mesh network from what its observers publish to MQTT and shows it live: a map of its nodes and links, the packets they send, how each one spread, its public channels and statistics about all of it. One static binary, written in Rust." />
@@ -63,7 +80,7 @@
         </nav>
         <button type="button" class="mesh-lang" popovertarget="languages" aria-label="Language: English"><span class="ti ti-language" aria-hidden="true"></span><span class="name">English</span><span class="code" aria-hidden="true">EN</span><span class="ti ti-chevron-down" aria-hidden="true"></span></button>
         <div id="languages" class="mesh-lang-menu" popover>
-          <a href="../core/" hreflang="en" lang="en" aria-current="true">English</a>
+          <a href="../core/?lang=en" hreflang="en" lang="en" aria-current="true">English</a>
           <a href="../es/core/" hreflang="es" lang="es">Español</a>
         </div>
       </div>
